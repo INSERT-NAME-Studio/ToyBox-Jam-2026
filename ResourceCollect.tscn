@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cvn854qhdhcgr"]
+
+[ext_resource type="Script" uid="uid://bfhyjcjrcrwu8" path="res://Ball.cs" id="1_tpn5l"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wtcfe"]
+bounce = 0.65
+
+[sub_resource type="SphereMesh" id="SphereMesh_io2q0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lu41q"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lu41q"]
+normal = Vector2(0.008849211, 0.99996084)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_io2q0"]
+
+[node name="ResourceCollect" type="Node2D" unique_id=1713505487]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=781707074]
+
+[node name="Ball" type="RigidBody2D" parent="." unique_id=110830721]
+physics_material_override = SubResource("PhysicsMaterial_wtcfe")
+gravity_scale = 0.0
+linear_damp = 0.5
+script = ExtResource("1_tpn5l")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ball" unique_id=343919589]
+position = Vector2(-8.6426735e-07, 2.9802322e-06)
+scale = Vector2(60.069, 60)
+mesh = SubResource("SphereMesh_io2q0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=595186278]
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_lu41q")
+
+[node name="RayCast2D" type="RayCast2D" parent="Ball" unique_id=676736974]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2014278462]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1388595391]
+position = Vector2(0, -323)
+shape = SubResource("WorldBoundaryShape2D_lu41q")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1038798161]
+position = Vector2(0, 318)
+shape = SubResource("WorldBoundaryShape2D_io2q0")
