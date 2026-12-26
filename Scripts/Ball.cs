@@ -5,22 +5,14 @@ namespace ToyBoxJam2026;
 
 public partial class Ball : RigidBody2D
 {
-	private const float SPEED = 1000;
+	private const float SPEED = 3500;
 	private Vector2 _lastPosition;
 	
 	private const int CancelRadius = 30;
 	private const float MaxRayLength = 100f;
+	
 	private bool _dragging;
 	private bool _alreadyLaunched;
-	
-	public override void _Ready()
-	{
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
 
 	public override void _UnhandledInput(InputEvent @event)
 	{

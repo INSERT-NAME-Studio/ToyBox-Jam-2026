@@ -1,6 +1,9 @@
-CollisionShape2D
-RayCast2D
-StaticBody2D
 MeshInstance2D
+CollisionShape2D
+StaticBody2D
+Path2D
+ShapeCast2D
+RayCast2D
+Node2D
 RigidBody2D
 Camera2D

@@ -1,2 +1,10 @@
-res://Ball.cs
 res://ResourceCollect.tscn
+res://Ball.cs
+res://RayCast2d.cs
+res://Scripts/RayCast2d.cs
+res://Scripts/Ball.cs
+res://Scripts/SpawnerRay.cs
+res://Scripts/ResourceSpawner.cs
+res://Item.cs
+res://Item.tscn
+res://Scripts/Item.cs

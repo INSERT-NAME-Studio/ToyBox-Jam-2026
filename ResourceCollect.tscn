@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cvn854qhdhcgr"]
 
-[ext_resource type="Script" uid="uid://bfhyjcjrcrwu8" path="res://Ball.cs" id="1_tpn5l"]
+[ext_resource type="Script" uid="uid://bfhyjcjrcrwu8" path="res://Scripts/Ball.cs" id="1_tpn5l"]
+[ext_resource type="Script" uid="uid://bir5a2b8g0da6" path="res://Scripts/ResourceSpawner.cs" id="2_ivhrp"]
+[ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Item.tscn" id="3_wrxxm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wtcfe"]
 bounce = 0.65
@@ -26,10 +28,10 @@ normal = Vector2(-1, 0)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=781707074]
 
 [node name="Ball" type="RigidBody2D" parent="." unique_id=110830721]
-position = Vector2(0, 219)
+position = Vector2(0, 220)
 physics_material_override = SubResource("PhysicsMaterial_wtcfe")
 gravity_scale = 0.0
-linear_damp = 0.5
+linear_damp = 1.0
 script = ExtResource("1_tpn5l")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Ball" unique_id=343919589]
@@ -60,3 +62,8 @@ shape = SubResource("WorldBoundaryShape2D_4jevw")
 [node name="Right" type="CollisionShape2D" parent="WorldBox" unique_id=1082112971]
 position = Vector2(573, 0)
 shape = SubResource("WorldBoundaryShape2D_kyb8h")
+
+[node name="Resource Spawner" type="Node2D" parent="." unique_id=4274011]
+position = Vector2(0, 220)
+script = ExtResource("2_ivhrp")
+Item = ExtResource("3_wrxxm")
