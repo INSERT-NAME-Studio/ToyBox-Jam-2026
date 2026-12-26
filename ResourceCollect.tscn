@@ -10,15 +10,23 @@ bounce = 0.65
 [sub_resource type="CircleShape2D" id="CircleShape2D_lu41q"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lu41q"]
-normal = Vector2(0.008849211, 0.99996084)
+normal = Vector2(0, 1)
+distance = 1.0
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_io2q0"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4jevw"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kyb8h"]
+normal = Vector2(-1, 0)
 
 [node name="ResourceCollect" type="Node2D" unique_id=1713505487]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=781707074]
 
 [node name="Ball" type="RigidBody2D" parent="." unique_id=110830721]
+position = Vector2(0, 219)
 physics_material_override = SubResource("PhysicsMaterial_wtcfe")
 gravity_scale = 0.0
 linear_damp = 0.5
@@ -35,12 +43,20 @@ shape = SubResource("CircleShape2D_lu41q")
 
 [node name="RayCast2D" type="RayCast2D" parent="Ball" unique_id=676736974]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2014278462]
+[node name="WorldBox" type="StaticBody2D" parent="." unique_id=2014278462]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1388595391]
+[node name="Top" type="CollisionShape2D" parent="WorldBox" unique_id=1388595391]
 position = Vector2(0, -323)
 shape = SubResource("WorldBoundaryShape2D_lu41q")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1038798161]
-position = Vector2(0, 318)
+[node name="Bottom" type="CollisionShape2D" parent="WorldBox" unique_id=1038798161]
+position = Vector2(0, 322)
 shape = SubResource("WorldBoundaryShape2D_io2q0")
+
+[node name="Left" type="CollisionShape2D" parent="WorldBox" unique_id=2004750374]
+position = Vector2(-574, 0)
+shape = SubResource("WorldBoundaryShape2D_4jevw")
+
+[node name="Right" type="CollisionShape2D" parent="WorldBox" unique_id=1082112971]
+position = Vector2(573, 0)
+shape = SubResource("WorldBoundaryShape2D_kyb8h")

@@ -8,7 +8,7 @@ public partial class Ball : RigidBody2D
 	private const float SPEED = 1000;
 	private Vector2 _lastPosition;
 	
-	private const int GrabRadius = 10;
+	private const int CancelRadius = 30;
 	private const float MaxRayLength = 100f;
 	private bool _dragging;
 	private bool _alreadyLaunched;
@@ -37,15 +37,18 @@ public partial class Ball : RigidBody2D
 			if (!_dragging && mouseEvent.Pressed)
 			{
 				_dragging = true;
-				GD.Print(_dragging);
+				GD.Print("Dragging: " + _dragging);
 			}
 			if (_dragging && !mouseEvent.Pressed)
 			{
 				_dragging = false;
 
-				LaunchBall(ray);
+				if ((ray.TargetPosition - ray.ToLocal(GetGlobalMousePosition())).Length() >= CancelRadius)
+				{
+					LaunchBall(ray);
+				}
 				
-				GD.Print(_dragging);
+				GD.Print("Dragging: " + _dragging);
 			}
 		}
 		else
@@ -59,15 +62,13 @@ public partial class Ball : RigidBody2D
 					MaxRayLength : ray.ToLocal(GetGlobalMousePosition()).Length();
 				
 				ray.TargetPosition = localMousePositionLength * normalizedLocalMousePosition * -1;
-				
-				GD.Print(ray.TargetPosition);
 			}
 		}
 	}
 
 	private void LaunchBall(RayCast2D ray)
 	{
-		LinearVelocity = ray.TargetPosition / 100 * SPEED;
+		LinearVelocity = ray.TargetPosition / MaxRayLength * SPEED;
 		_alreadyLaunched = true;
 	}
 }
