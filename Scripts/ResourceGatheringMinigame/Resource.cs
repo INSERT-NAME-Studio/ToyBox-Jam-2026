@@ -6,7 +6,7 @@ public partial class Resource : Area2D
 {
     public void OnBodyEntered(Node body)
     {
-        if (body is not Ball ball)
+        if (body is not ResourceGatheringMinigame.Ball ball)
         {
             return;
         }

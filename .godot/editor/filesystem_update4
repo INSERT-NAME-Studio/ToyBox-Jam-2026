@@ -6,3 +6,11 @@ res://ResourceCollect.tscn
 res://Item.tscn
 res://Resource.tscn
 res://Scripts/Resource.cs
+res://Scripts/LaunchDirectionVisual.cs
+res://Scripts/LaunchDirection.cs
+res://Scripts/ResourceGatheringMinigame/Ball.cs
+res://Scripts/ResourceGatheringMinigame/LaunchDirection.cs
+res://Scripts/ResourceGatheringMinigame/LaunchDirectionVisual.cs
+res://Scripts/ResourceGatheringMinigame/Resource.cs
+res://Scripts/ResourceGatheringMinigame/ResourceCollectManager.cs
+res://Scripts/ResourceGatheringMinigame/ResourceSpawner.cs

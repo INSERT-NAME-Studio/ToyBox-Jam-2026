@@ -6,7 +6,7 @@ public partial class ResourceCollectManager : Node2D
 {
 	private int _collectedItems;
 
-	[Export] public Ball PlayersBall;
+	[Export] public ResourceGatheringMinigame.Ball PlayersBall;
 	[Export] public Label ScoreLabel;
 	
 	public override void _Ready()

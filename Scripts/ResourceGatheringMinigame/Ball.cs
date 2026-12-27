@@ -1,14 +1,13 @@
 using Godot;
-using Vector2 = Godot.Vector2;
 
-namespace ToyBoxJam2026.Scripts;
+namespace ToyBoxJam2026.Scripts.ResourceGatheringMinigame;
 
 public partial class Ball : RigidBody2D
 {
 	[Signal] public delegate void BallCollidedWithItemEventHandler();
 	
 	[Export] public float Speed = 3500;
-	[Export] public float MaxRayLength = 100f;
+	[Export] public int MaxRayLength = 100;
 	
 	private const int CancelRadius = 30;
 	private const int RayOffsetFromMeshCenter = 40;
@@ -17,8 +16,8 @@ public partial class Ball : RigidBody2D
 	private bool _alreadyLaunched;
 
 	[Export] private MeshInstance2D _mesh;
-	[Export] private RayCast2D _ray;
-	[Export] private Line2D _line;
+	[Export] private LaunchDirection _ray;
+	[Export] private LaunchDirectionVisual _line;
 
 	public void OnCollisionWithItem()
 	{
@@ -57,8 +56,8 @@ public partial class Ball : RigidBody2D
 				return;
 			}
 			
-			UpdateRay();
-			UpdateLine();
+			_ray.UpdateRay(MaxRayLength, RayOffsetFromMeshCenter);
+			_line.UpdateLine(_ray);
 		}
 	}
 
@@ -68,22 +67,5 @@ public partial class Ball : RigidBody2D
 		_alreadyLaunched = true;
 	}
 
-	private void UpdateRay()
-	{
-		Vector2 normalizedLocalMousePosition = ToLocal(GetGlobalMousePosition()).Normalized();
-		float localMousePositionLength = ToLocal(GetGlobalMousePosition()).Length() >= MaxRayLength 
-			? MaxRayLength 
-			: ToLocal(GetGlobalMousePosition()).Length();
-				
-		_ray.Position = normalizedLocalMousePosition * RayOffsetFromMeshCenter * -1;
-		_ray.TargetPosition = localMousePositionLength * normalizedLocalMousePosition * -1;
-	}
-
-	private void UpdateLine()
-	{
-		_line.ClearPoints();
-				
-		_line.AddPoint(_line.ToLocal(_ray.ToGlobal(Vector2.Zero)));
-		_line.AddPoint(_line.ToLocal(_ray.ToGlobal(_ray.TargetPosition)));
-	}
+	
 }
