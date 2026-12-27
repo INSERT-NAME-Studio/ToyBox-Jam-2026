@@ -1,5 +1,6 @@
 using Godot;
-using System;
+
+namespace ToyBoxJam2026.Scripts;
 
 public partial class Item : Area2D
 {

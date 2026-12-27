@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cvn854qhdhcgr"]
 
 [ext_resource type="Script" uid="uid://bfhyjcjrcrwu8" path="res://Scripts/Ball.cs" id="1_tpn5l"]
+[ext_resource type="Script" uid="uid://pai6cpw0604e" path="res://Scripts/ResourceCollectManager.cs" id="1_unr4b"]
 [ext_resource type="Script" uid="uid://bir5a2b8g0da6" path="res://Scripts/ResourceSpawner.cs" id="2_ivhrp"]
 [ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Item.tscn" id="3_wrxxm"]
 
@@ -28,6 +29,7 @@ normal = Vector2(1, 0)
 normal = Vector2(-1, 0)
 
 [node name="ResourceMine" type="Node2D" unique_id=1713505487]
+script = ExtResource("1_unr4b")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=781707074]
 anchor_mode = 0
@@ -38,6 +40,7 @@ physics_material_override = SubResource("PhysicsMaterial_wtcfe")
 gravity_scale = 0.0
 linear_damp = 1.0
 script = ExtResource("1_tpn5l")
+MaxRayLength = 120.0
 _mesh = NodePath("MeshInstance2D")
 _ray = NodePath("RayCast2D")
 _line = NodePath("Line2D")
@@ -81,7 +84,15 @@ position = Vector2(717, 0)
 shape = SubResource("WorldBoundaryShape2D_kyb8h")
 
 [node name="Resource Spawner" type="Node2D" parent="." unique_id=4274011]
-position = Vector2(0, 370)
 script = ExtResource("2_ivhrp")
 ItemScene = ExtResource("3_wrxxm")
 ItemsToSpawn = 10
+
+[node name="Label" type="Label" parent="." unique_id=1442460864]
+offset_top = 965.0
+offset_right = 366.0
+offset_bottom = 1079.0
+theme_override_font_sizes/font_size = 46
+text = "Collected: 0"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -6,9 +6,9 @@ namespace ToyBoxJam2026.Scripts;
 public partial class Ball : RigidBody2D
 {
 	[Export] public float Speed = 3500;
+	[Export] public float MaxRayLength = 100f;
 	
 	private const int CancelRadius = 30;
-	private const float MaxRayLength = 100f;
 	private const int RayOffsetFromMeshCenter = 40;
 	
 	private bool _dragging;
@@ -30,7 +30,6 @@ public partial class Ball : RigidBody2D
 			if (!_dragging && mouseEvent.Pressed)
 			{
 				_dragging = true;
-				GD.Print("Dragging: " + _dragging);
 			}
 			else
 			{
@@ -42,8 +41,6 @@ public partial class Ball : RigidBody2D
 				}
 				
 				_line.ClearPoints();
-				
-				GD.Print("Dragging: " + _dragging);
 			}
 		}
 		else
@@ -67,8 +64,9 @@ public partial class Ball : RigidBody2D
 	private void UpdateRay()
 	{
 		Vector2 normalizedLocalMousePosition = ToLocal(GetGlobalMousePosition()).Normalized();
-		float localMousePositionLength = ToLocal(GetGlobalMousePosition()).Length() >= MaxRayLength ? 
-			MaxRayLength : ToLocal(GetGlobalMousePosition()).Length();
+		float localMousePositionLength = ToLocal(GetGlobalMousePosition()).Length() >= MaxRayLength 
+			? MaxRayLength 
+			: ToLocal(GetGlobalMousePosition()).Length();
 				
 		_ray.Position = normalizedLocalMousePosition * RayOffsetFromMeshCenter * -1;
 		_ray.TargetPosition = localMousePositionLength * normalizedLocalMousePosition * -1;
