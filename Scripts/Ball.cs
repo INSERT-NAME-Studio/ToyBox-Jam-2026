@@ -6,7 +6,6 @@ namespace ToyBoxJam2026;
 public partial class Ball : RigidBody2D
 {
 	[Export] public float Speed = 3500;
-	private Vector2 _lastPosition;
 	
 	private const int CancelRadius = 30;
 	private const float MaxRayLength = 100f;
@@ -33,7 +32,7 @@ public partial class Ball : RigidBody2D
 				_dragging = true;
 				GD.Print("Dragging: " + _dragging);
 			}
-			if (_dragging && !mouseEvent.Pressed)
+			else
 			{
 				_dragging = false;
 
@@ -49,20 +48,13 @@ public partial class Ball : RigidBody2D
 		}
 		else
 		{
-			if (@event is InputEventMouseMotion && _dragging)
+			if (@event is not InputEventMouseMotion || !_dragging)
 			{
-				Vector2 normalizedLocalMousePosition = ToLocal(GetGlobalMousePosition()).Normalized();
-				float localMousePositionLength = ToLocal(GetGlobalMousePosition()).Length() >= MaxRayLength ? 
-					MaxRayLength : ToLocal(GetGlobalMousePosition()).Length();
-				
-				_ray.Position = normalizedLocalMousePosition * RayOffsetFromMeshCenter * -1;
-				_ray.TargetPosition = localMousePositionLength * normalizedLocalMousePosition * -1;
-
-				_line.ClearPoints();
-				
-				_line.AddPoint(_line.ToLocal(_ray.ToGlobal(Vector2.Zero)));
-				_line.AddPoint(_line.ToLocal(_ray.ToGlobal(_ray.TargetPosition)));
+				return;
 			}
+			
+			UpdateRay();
+			UpdateLine();
 		}
 	}
 
@@ -70,5 +62,23 @@ public partial class Ball : RigidBody2D
 	{
 		LinearVelocity = ray.TargetPosition / MaxRayLength * Speed;
 		_alreadyLaunched = true;
+	}
+
+	private void UpdateRay()
+	{
+		Vector2 normalizedLocalMousePosition = ToLocal(GetGlobalMousePosition()).Normalized();
+		float localMousePositionLength = ToLocal(GetGlobalMousePosition()).Length() >= MaxRayLength ? 
+			MaxRayLength : ToLocal(GetGlobalMousePosition()).Length();
+				
+		_ray.Position = normalizedLocalMousePosition * RayOffsetFromMeshCenter * -1;
+		_ray.TargetPosition = localMousePositionLength * normalizedLocalMousePosition * -1;
+	}
+
+	private void UpdateLine()
+	{
+		_line.ClearPoints();
+				
+		_line.AddPoint(_line.ToLocal(_ray.ToGlobal(Vector2.Zero)));
+		_line.AddPoint(_line.ToLocal(_ray.ToGlobal(_ray.TargetPosition)));
 	}
 }
