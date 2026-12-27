@@ -1,9 +1,9 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1798376104
+::res://::1798380276
 icon.svg::CompressedTexture2D::2224777709250935420::1798292379::1798292379::1::::<><><>0<>0<>fbc44a7c94714cc1017a87012081a222<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-Item.tscn::PackedScene::2244530032858337458::1798316192::0::1::::<><><>0<>0<><>::uid://cr5vcq0k6l50x::::res://Scripts/Item.cs
-ResourceCollect.tscn::PackedScene::6275702777382458925::1798317143::0::1::::<><><>0<>0<><>::uid://bfhyjcjrcrwu8::::res://Scripts/Ball.cs<>uid://bir5a2b8g0da6::::res://Scripts/ResourceSpawner.cs<>uid://68jc1ptwuvfu::::res://Item.tscn
-::res://Scripts/::1798376103
-Ball.cs::CSharpScript::2753288945858929833::1798316471::0::1::::<>RigidBody2D<><>0<>0<><>::
-Item.cs::CSharpScript::6029262549780412713::1798315990::0::1::::<>StaticBody2D<><>0<>0<><>::
-ResourceSpawner.cs::CSharpScript::2984848785583001651::1798376103::0::1::::<>Node2D<><>0<>0<><>::
+Item.tscn::PackedScene::2244530032858337458::1798380229::0::1::::<><><>0<>0<><>::uid://m342qtytdovo::::res://Item.cs
+ResourceCollect.tscn::PackedScene::6275702777382458925::1798380034::0::1::::<><><>0<>0<><>::uid://bfhyjcjrcrwu8::::res://Scripts/Ball.cs<>uid://bir5a2b8g0da6::::res://Scripts/ResourceSpawner.cs<>uid://68jc1ptwuvfu::::res://Item.tscn
+::res://Scripts/::1798380251
+Ball.cs::CSharpScript::2753288945858929833::1798379437::0::1::::<>RigidBody2D<><>0<>0<><>::
+Item.cs::CSharpScript::901878580836583576::1798380226::0::1::::<>Area2D<><>0<>0<><>::
+ResourceSpawner.cs::CSharpScript::2984848785583001651::1798379896::0::1::::<>Node2D<><>0<>0<><>::

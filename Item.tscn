@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://68jc1ptwuvfu"]
 
-[ext_resource type="Script" uid="uid://cr5vcq0k6l50x" path="res://Scripts/Item.cs" id="1_bp1wp"]
+[ext_resource type="Script" uid="uid://m342qtytdovo" path="res://Scripts/Item.cs" id="1_bp1wp"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_io2q0"]
 radius = 20.0
@@ -8,14 +8,14 @@ height = 40.0
 radial_segments = 4
 rings = 2
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_lu41q"]
-radius = 21.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_io2q0"]
+radius = 26.076809
 
-[node name="Item" type="StaticBody2D" unique_id=1070486993]
+[node name="Area2D" type="Area2D" unique_id=1276979666]
 script = ExtResource("1_bp1wp")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=811196223]
 mesh = SubResource("SphereMesh_io2q0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=174943635]
-shape = SubResource("CircleShape2D_lu41q")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=28351466]
+shape = SubResource("CircleShape2D_io2q0")

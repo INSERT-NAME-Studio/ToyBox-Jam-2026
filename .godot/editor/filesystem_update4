@@ -2,3 +2,4 @@ res://Scripts/Item.cs
 res://Scripts/ResourceSpawner.cs
 res://Scripts/Ball.cs
 res://ResourceCollect.tscn
+res://Item.tscn

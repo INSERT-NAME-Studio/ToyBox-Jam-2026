@@ -30,9 +30,10 @@ normal = Vector2(-1, 0)
 [node name="ResourceMine" type="Node2D" unique_id=1713505487]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=781707074]
+anchor_mode = 0
 
 [node name="Ball" type="RigidBody2D" parent="." unique_id=110830721 node_paths=PackedStringArray("_mesh", "_ray", "_line")]
-position = Vector2(0, 370)
+position = Vector2(720, 910)
 physics_material_override = SubResource("PhysicsMaterial_wtcfe")
 gravity_scale = 0.0
 linear_damp = 1.0
@@ -60,11 +61,8 @@ end_cap_mode = 2
 sharp_limit = 1.0
 round_precision = 2
 
-[node name="Resource Spawner" type="Node2D" parent="Ball" unique_id=4274011]
-script = ExtResource("2_ivhrp")
-Item = ExtResource("3_wrxxm")
-
 [node name="WorldBox" type="StaticBody2D" parent="." unique_id=2014278462]
+position = Vector2(720, 540)
 
 [node name="Top" type="CollisionShape2D" parent="WorldBox" unique_id=1388595391]
 position = Vector2(0, -539)
@@ -81,3 +79,9 @@ shape = SubResource("WorldBoundaryShape2D_4jevw")
 [node name="Right" type="CollisionShape2D" parent="WorldBox" unique_id=1082112971]
 position = Vector2(717, 0)
 shape = SubResource("WorldBoundaryShape2D_kyb8h")
+
+[node name="Resource Spawner" type="Node2D" parent="." unique_id=4274011]
+position = Vector2(0, 370)
+script = ExtResource("2_ivhrp")
+ItemScene = ExtResource("3_wrxxm")
+ItemsToSpawn = 10
