@@ -4,3 +4,5 @@ res://Scripts/ResourceCollectManager.cs
 res://Scripts/Ball.cs
 res://ResourceCollect.tscn
 res://Item.tscn
+res://Resource.tscn
+res://Scripts/Resource.cs

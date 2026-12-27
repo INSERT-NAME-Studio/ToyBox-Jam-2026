@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://68jc1ptwuvfu"]
 
-[ext_resource type="Script" uid="uid://m342qtytdovo" path="res://Scripts/Item.cs" id="1_bp1wp"]
+[ext_resource type="Script" uid="uid://m342qtytdovo" path="res://Scripts/Resource.cs" id="1_bp1wp"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_io2q0"]
 radius = 20.0
@@ -11,7 +11,7 @@ rings = 2
 [sub_resource type="CircleShape2D" id="CircleShape2D_io2q0"]
 radius = 26.076809
 
-[node name="Area2D" type="Area2D" unique_id=1276979666]
+[node name="Resource" type="Area2D" unique_id=1276979666]
 script = ExtResource("1_bp1wp")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=811196223]

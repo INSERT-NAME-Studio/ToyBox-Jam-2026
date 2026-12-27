@@ -19,7 +19,7 @@ public partial class ResourceSpawner : Node2D
 
 	private void SpawnItem()
 	{
-		Item item = ItemScene.Instantiate<Item>();
+		Resource item = ItemScene.Instantiate<Resource>();
 		item.Position = GetRandomPosition();
 		AddChild(item);
 	}

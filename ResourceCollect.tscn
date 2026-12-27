@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bfhyjcjrcrwu8" path="res://Scripts/Ball.cs" id="1_tpn5l"]
 [ext_resource type="Script" uid="uid://pai6cpw0604e" path="res://Scripts/ResourceCollectManager.cs" id="1_unr4b"]
 [ext_resource type="Script" uid="uid://bir5a2b8g0da6" path="res://Scripts/ResourceSpawner.cs" id="2_ivhrp"]
-[ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Item.tscn" id="3_wrxxm"]
+[ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Resource.tscn" id="3_wrxxm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wtcfe"]
 bounce = 0.65
