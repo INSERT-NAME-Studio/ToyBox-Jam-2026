@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ygke0yikqwy7"]
+
+[ext_resource type="Script" uid="uid://bfhyjcjrcrwu8" path="res://Scripts/ResourceGathering/Player.cs" id="1_3tj6u"]
+[ext_resource type="Script" uid="uid://kpkmsosqyfpp" path="res://Scripts/ResourceGathering/LaunchDirection.cs" id="2_sr3km"]
+[ext_resource type="Script" uid="uid://cdct6cmb7mo5f" path="res://Scripts/ResourceGathering/LaunchDirectionVisual.cs" id="3_oly7h"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wtcfe"]
+bounce = 0.65
+
+[sub_resource type="SphereMesh" id="SphereMesh_io2q0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lu41q"]
+
+[sub_resource type="Curve" id="Curve_wrxxm"]
+_data = [Vector2(0.22500001, 0.11235964), 0.0, 0.0, 0, 0, Vector2(0.59, 0.49438208), 0.0, 0.0, 0, 0, Vector2(0.91999996, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Ball" type="RigidBody2D" unique_id=995831825 node_paths=PackedStringArray("_mesh", "_ray", "_line")]
+physics_material_override = SubResource("PhysicsMaterial_wtcfe")
+gravity_scale = 0.0
+linear_damp = 1.0
+script = ExtResource("1_3tj6u")
+Speed = 3500.0
+MaxRayLength = 120
+_mesh = NodePath("MeshInstance2D")
+_ray = NodePath("LaunchDirection")
+_line = NodePath("LaunchDirectionVisual")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=927568639]
+scale = Vector2(60.069, 60)
+mesh = SubResource("SphereMesh_io2q0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=744749826]
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_lu41q")
+
+[node name="LaunchDirection" type="RayCast2D" parent="." unique_id=1161119644]
+script = ExtResource("2_sr3km")
+
+[node name="LaunchDirectionVisual" type="Line2D" parent="." unique_id=663300866]
+width = 20.0
+width_curve = SubResource("Curve_wrxxm")
+begin_cap_mode = 1
+end_cap_mode = 2
+sharp_limit = 1.0
+round_precision = 2
+script = ExtResource("3_oly7h")

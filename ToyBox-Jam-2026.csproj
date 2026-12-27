@@ -6,6 +6,9 @@
     <RootNamespace>ToyBoxJam2026</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Folder Include="Scripts\ResourceGatheringMinigame\" />
+    <Compile Remove="Scripts\ResourceGatheringMinigame\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Scripts\ResourceGatheringMinigame\**" />
   </ItemGroup>
 </Project>

@@ -1,13 +1,13 @@
 using Godot;
 
-namespace ToyBoxJam2026.Scripts.ResourceGatheringMinigame;
+namespace ToyBoxJam2026.Scripts.ResourceGathering;
 
-public partial class Ball : RigidBody2D
+public partial class Player : RigidBody2D
 {
-	[Signal] public delegate void BallCollidedWithItemEventHandler();
+	[Signal] public delegate void CollidedWithItemEventHandler();
 	
-	[Export] public float Speed = 3500;
-	[Export] public int MaxRayLength = 100;
+	[Export] public float Speed;
+	[Export] public int MaxRayLength;
 	
 	private const int CancelRadius = 30;
 	private const int RayOffsetFromMeshCenter = 40;
@@ -21,7 +21,7 @@ public partial class Ball : RigidBody2D
 
 	public void OnCollisionWithItem()
 	{
-		EmitSignal(SignalName.BallCollidedWithItem);
+		EmitSignal(SignalName.CollidedWithItem);
 	}
 	
 	public override void _UnhandledInput(InputEvent @event)

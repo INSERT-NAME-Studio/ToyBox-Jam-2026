@@ -1,6 +1,6 @@
 using Godot;
 
-namespace ToyBoxJam2026.Scripts.ResourceGatheringMinigame;
+namespace ToyBoxJam2026.Scripts.ResourceGathering;
 
 public partial class ResourceSpawner : Node2D
 {
