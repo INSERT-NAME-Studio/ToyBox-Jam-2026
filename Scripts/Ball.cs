@@ -5,6 +5,8 @@ namespace ToyBoxJam2026.Scripts;
 
 public partial class Ball : RigidBody2D
 {
+	[Signal] public delegate void BallCollidedWithItemEventHandler();
+	
 	[Export] public float Speed = 3500;
 	[Export] public float MaxRayLength = 100f;
 	
@@ -18,6 +20,11 @@ public partial class Ball : RigidBody2D
 	[Export] private RayCast2D _ray;
 	[Export] private Line2D _line;
 
+	public void OnCollisionWithItem()
+	{
+		EmitSignal(SignalName.BallCollidedWithItem);
+	}
+	
 	public override void _UnhandledInput(InputEvent @event)
 	{
 		if (_alreadyLaunched || _mesh == null || _ray == null || _line == null)

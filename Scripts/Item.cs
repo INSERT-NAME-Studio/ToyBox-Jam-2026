@@ -4,4 +4,14 @@ namespace ToyBoxJam2026.Scripts;
 
 public partial class Item : Area2D
 {
+    public void OnBodyEntered(Node body)
+    {
+        if (body is not Ball ball)
+        {
+            return;
+        }
+        
+        ball.OnCollisionWithItem();
+        QueueFree();
+    }
 }

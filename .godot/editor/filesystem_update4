@@ -1,7 +1,6 @@
 res://Scripts/Item.cs
 res://Scripts/ResourceSpawner.cs
+res://Scripts/ResourceCollectManager.cs
 res://Scripts/Ball.cs
 res://ResourceCollect.tscn
 res://Item.tscn
-res://ResourceCollectManager.cs
-res://Scripts/ResourceCollectManager.cs
