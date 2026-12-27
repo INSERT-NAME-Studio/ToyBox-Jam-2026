@@ -1,7 +1,7 @@
 using Godot;
 using Vector2 = Godot.Vector2;
 
-namespace ToyBoxJam2026;
+namespace ToyBoxJam2026.Scripts;
 
 public partial class Ball : RigidBody2D
 {
