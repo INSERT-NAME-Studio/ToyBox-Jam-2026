@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dccfku3gqkifp" path="res://Assets/2026_sprites_16x16_scale_1.png" id="2_rif4h"]
 [ext_resource type="PackedScene" uid="uid://ygke0yikqwy7" path="res://Scenes/ResourceGathering/Player.tscn" id="2_xgxwc"]
 [ext_resource type="Script" uid="uid://bir5a2b8g0da6" path="res://Scripts/ResourceGathering/ResourceSpawner.cs" id="3_rif4h"]
-[ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Scenes/ResourceGathering/Resources/Resource.tscn" id="4_wg3do"]
+[ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Scenes/ResourceGathering/Resources/BaseResource.tscn" id="4_wg3do"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wg3do"]
 texture = ExtResource("2_rif4h")
@@ -554,6 +554,7 @@ anchor_mode = 0
 
 [node name="Player" parent="." unique_id=995831825 instance=ExtResource("2_xgxwc")]
 position = Vector2(720, 804)
+scale = Vector2(2, 2)
 
 [node name="Resource Spawner" type="Node2D" parent="." unique_id=4274011]
 script = ExtResource("3_rif4h")

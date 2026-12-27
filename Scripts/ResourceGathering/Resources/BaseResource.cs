@@ -1,0 +1,17 @@
+using Godot;
+
+namespace ToyBoxJam2026.Scripts.ResourceGathering.Resources;
+
+public partial class BaseResource : Area2D
+{
+	public void OnBodyEntered(Node body)
+	{
+		if (body is not Player player)
+		{
+			return;
+		}
+		
+		player.OnCollisionWithItem();
+		QueueFree();
+	}
+}

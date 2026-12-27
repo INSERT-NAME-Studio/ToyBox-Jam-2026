@@ -15,7 +15,7 @@ public partial class Player : RigidBody2D
 	private bool _dragging;
 	private bool _alreadyLaunched;
 
-	[Export] private MeshInstance2D _mesh;
+	[Export] private AnimatedSprite2D _animatedSprite;
 	[Export] private LaunchDirection _ray;
 	[Export] private LaunchDirectionVisual _line;
 
@@ -26,7 +26,7 @@ public partial class Player : RigidBody2D
 	
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (_alreadyLaunched || _mesh == null || _ray == null || _line == null)
+		if (_alreadyLaunched || _animatedSprite == null || _ray == null || _line == null)
 		{
 			return;
 		}
@@ -41,7 +41,7 @@ public partial class Player : RigidBody2D
 			{
 				_dragging = false;
 
-				if ((_mesh.GlobalPosition - GetGlobalMousePosition()).Length() >= CancelRadius)
+				if ((_animatedSprite.GlobalPosition - GetGlobalMousePosition()).Length() >= CancelRadius)
 				{
 					LaunchBall(_ray);
 				}

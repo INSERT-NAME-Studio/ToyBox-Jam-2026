@@ -1,13 +1,67 @@
 [gd_scene format=3 uid="uid://ygke0yikqwy7"]
 
 [ext_resource type="Script" uid="uid://bfhyjcjrcrwu8" path="res://Scripts/ResourceGathering/Player.cs" id="1_3tj6u"]
+[ext_resource type="Texture2D" uid="uid://dccfku3gqkifp" path="res://Assets/2026_sprites_16x16_scale_1.png" id="2_sdohp"]
 [ext_resource type="Script" uid="uid://kpkmsosqyfpp" path="res://Scripts/ResourceGathering/LaunchDirection.cs" id="2_sr3km"]
 [ext_resource type="Script" uid="uid://cdct6cmb7mo5f" path="res://Scripts/ResourceGathering/LaunchDirectionVisual.cs" id="3_oly7h"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wtcfe"]
 bounce = 0.65
 
-[sub_resource type="SphereMesh" id="SphereMesh_io2q0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0n62"]
+atlas = ExtResource("2_sdohp")
+region = Rect2(0, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrtgx"]
+atlas = ExtResource("2_sdohp")
+region = Rect2(16, 128, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ksn6"]
+atlas = ExtResource("2_sdohp")
+region = Rect2(0, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_351ut"]
+atlas = ExtResource("2_sdohp")
+region = Rect2(16, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gn1md"]
+atlas = ExtResource("2_sdohp")
+region = Rect2(32, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtcn4"]
+atlas = ExtResource("2_sdohp")
+region = Rect2(48, 144, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lu41q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0n62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrtgx")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ksn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_351ut")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gn1md")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtcn4")
+}],
+"loop": 1,
+"name": &"Running",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lu41q"]
 
@@ -15,23 +69,24 @@ bounce = 0.65
 _data = [Vector2(0.22500001, 0.11235964), 0.0, 0.0, 0, 0, Vector2(0.59, 0.49438208), 0.0, 0.0, 0, 0, Vector2(0.91999996, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[node name="Ball" type="RigidBody2D" unique_id=995831825 node_paths=PackedStringArray("_mesh", "_ray", "_line")]
+[node name="Ball" type="RigidBody2D" unique_id=995831825 node_paths=PackedStringArray("_animatedSprite", "_ray", "_line")]
 physics_material_override = SubResource("PhysicsMaterial_wtcfe")
 gravity_scale = 0.0
 linear_damp = 1.0
 script = ExtResource("1_3tj6u")
 Speed = 3500.0
 MaxRayLength = 120
-_mesh = NodePath("MeshInstance2D")
+_animatedSprite = NodePath("AnimatedSprite2D")
 _ray = NodePath("LaunchDirection")
 _line = NodePath("LaunchDirectionVisual")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=927568639]
-scale = Vector2(60.069, 60)
-mesh = SubResource("SphereMesh_io2q0")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1277331962]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_lu41q")
+animation = &"Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=744749826]
-scale = Vector2(3, 3)
+scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_lu41q")
 
 [node name="LaunchDirection" type="RayCast2D" parent="." unique_id=1161119644]

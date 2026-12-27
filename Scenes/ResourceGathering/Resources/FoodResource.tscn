@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://d3s0lkfu3rwjb"]
 
-[ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Scenes/ResourceGathering/Resources/Resource.tscn" id="1_p5vt0"]
+[ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Scenes/ResourceGathering/Resources/BaseResource.tscn" id="1_p5vt0"]
+[ext_resource type="Script" uid="uid://c8lrwlhk52vfx" path="res://Scripts/ResourceGathering/Resources/FoodResource.cs" id="2_2c3nk"]
 [ext_resource type="Texture2D" uid="uid://dccfku3gqkifp" path="res://Assets/2026_sprites_16x16_scale_1.png" id="2_huggt"]
 
 [node name="FoodResource" unique_id=1276979666 instance=ExtResource("1_p5vt0")]
+script = ExtResource("2_2c3nk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=448204887]
 scale = Vector2(3, 3)
