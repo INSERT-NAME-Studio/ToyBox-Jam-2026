@@ -19,7 +19,7 @@ public partial class Player : RigidBody2D
 	[Export] private AnimatedSprite2D _animatedSprite;
 	[Export] private LaunchDirection _ray;
 	[Export] private LaunchDirectionVisual _line;
-
+	
 	public void OnCollisionWithItem(BaseResource baseResource)
 	{
 		EmitSignal(SignalName.CollidedWithItem, baseResource);
