@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://420gxxydnmem"]
+
+[ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Scenes/ResourceGathering/Resources/Resource.tscn" id="1_yu4g2"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o48gf"]
+load_path = "res://.godot/imported/2026_sprites_16x16_scale_1.png-b6595fe80f2b05cf22d17e198c43f5b1.ctex"
+
+[node name="WoodResource" unique_id=1276979666 instance=ExtResource("1_yu4g2")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=94407988]
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = SubResource("CompressedTexture2D_o48gf")
+region_enabled = true
+region_rect = Rect2(48, 208, 16, 16)

@@ -6,3 +6,6 @@ res://Scripts/ResourceGathering/ResourceSpawner.cs
 res://Scripts/ResourceGathering/LaunchDirectionVisual.cs
 res://Scripts/ResourceGathering/LaunchDirection.cs
 res://Scenes/ResourceGathering/ResourceCollect.tscn
+res://Scenes/ResourceGathering/Resource.tscn
+res://Scenes/ResourceGathering/WoodResource.tscn
+res://Scenes/ResourceGathering/Resources/WoodResource.tscn

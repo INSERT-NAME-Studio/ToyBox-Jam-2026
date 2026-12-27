@@ -6,6 +6,7 @@ public partial class ResourceSpawner : Node2D
 {
 	[Export] public PackedScene ItemScene;
 	[Export] public int ItemsToSpawn;
+	[Export] public int BorderLength;
 
 	private const int ItemRadius = 20;
 	
@@ -27,9 +28,10 @@ public partial class ResourceSpawner : Node2D
 	private Vector2 GetRandomPosition()
 	{
 		RandomNumberGenerator rng = new RandomNumberGenerator();
-
-		int randomX = rng.RandiRange(ItemRadius, GetWindow().Size.X - ItemRadius);
-		int randomY = rng.RandiRange(ItemRadius, GetWindow().Size.Y / 2);
+		int offset = ItemRadius +  BorderLength;
+		
+		int randomX = rng.RandiRange(offset, GetWindow().Size.X - offset);
+		int randomY = rng.RandiRange(offset, GetWindow().Size.Y / 2);
 		
 		return new Vector2(randomX, randomY);
 	}

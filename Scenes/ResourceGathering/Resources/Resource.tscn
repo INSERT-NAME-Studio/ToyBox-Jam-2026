@@ -2,20 +2,11 @@
 
 [ext_resource type="Script" uid="uid://m342qtytdovo" path="res://Scripts/ResourceGathering/Resource.cs" id="1_xp63l"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_io2q0"]
-radius = 20.0
-height = 40.0
-radial_segments = 4
-rings = 2
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_io2q0"]
 radius = 26.076809
 
 [node name="Resource" type="Area2D" unique_id=1276979666]
 script = ExtResource("1_xp63l")
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=811196223]
-mesh = SubResource("SphereMesh_io2q0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=28351466]
 shape = SubResource("CircleShape2D_io2q0")

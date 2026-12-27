@@ -66,6 +66,4 @@ public partial class Player : RigidBody2D
 		LinearVelocity = ray.TargetPosition / MaxRayLength * Speed;
 		_alreadyLaunched = true;
 	}
-
-	
 }

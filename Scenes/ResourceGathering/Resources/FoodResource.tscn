@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d3s0lkfu3rwjb"]
+
+[ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Scenes/ResourceGathering/Resources/Resource.tscn" id="1_p5vt0"]
+[ext_resource type="Texture2D" uid="uid://dccfku3gqkifp" path="res://Assets/2026_sprites_16x16_scale_1.png" id="2_huggt"]
+
+[node name="FoodResource" unique_id=1276979666 instance=ExtResource("1_p5vt0")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=448204887]
+scale = Vector2(3, 3)
+texture = ExtResource("2_huggt")
+region_enabled = true
+region_rect = Rect2(96, 112, 16, 16)
