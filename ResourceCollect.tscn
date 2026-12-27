@@ -23,16 +23,19 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kyb8h"]
 normal = Vector2(-1, 0)
 
-[node name="ResourceCollect" type="Node2D" unique_id=1713505487]
+[node name="ResourceMine" type="Node2D" unique_id=1713505487]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=781707074]
 
-[node name="Ball" type="RigidBody2D" parent="." unique_id=110830721]
-position = Vector2(0, 220)
+[node name="Ball" type="RigidBody2D" parent="." unique_id=110830721 node_paths=PackedStringArray("_mesh", "_ray", "_line")]
+position = Vector2(0, 370)
 physics_material_override = SubResource("PhysicsMaterial_wtcfe")
 gravity_scale = 0.0
 linear_damp = 1.0
 script = ExtResource("1_tpn5l")
+_mesh = NodePath("MeshInstance2D")
+_ray = NodePath("RayCast2D")
+_line = NodePath("Line2D")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="Ball" unique_id=343919589]
 position = Vector2(-8.6426735e-07, 2.9802322e-06)
@@ -45,25 +48,29 @@ shape = SubResource("CircleShape2D_lu41q")
 
 [node name="RayCast2D" type="RayCast2D" parent="Ball" unique_id=676736974]
 
+[node name="Line2D" type="Line2D" parent="Ball" unique_id=1747236212]
+begin_cap_mode = 1
+end_cap_mode = 2
+round_precision = 3
+
+[node name="Resource Spawner" type="Node2D" parent="Ball" unique_id=4274011]
+script = ExtResource("2_ivhrp")
+Item = ExtResource("3_wrxxm")
+
 [node name="WorldBox" type="StaticBody2D" parent="." unique_id=2014278462]
 
 [node name="Top" type="CollisionShape2D" parent="WorldBox" unique_id=1388595391]
-position = Vector2(0, -323)
+position = Vector2(0, -539)
 shape = SubResource("WorldBoundaryShape2D_lu41q")
 
 [node name="Bottom" type="CollisionShape2D" parent="WorldBox" unique_id=1038798161]
-position = Vector2(0, 322)
+position = Vector2(0, 537)
 shape = SubResource("WorldBoundaryShape2D_io2q0")
 
 [node name="Left" type="CollisionShape2D" parent="WorldBox" unique_id=2004750374]
-position = Vector2(-574, 0)
+position = Vector2(-718, 0)
 shape = SubResource("WorldBoundaryShape2D_4jevw")
 
 [node name="Right" type="CollisionShape2D" parent="WorldBox" unique_id=1082112971]
-position = Vector2(573, 0)
+position = Vector2(717, 0)
 shape = SubResource("WorldBoundaryShape2D_kyb8h")
-
-[node name="Resource Spawner" type="Node2D" parent="." unique_id=4274011]
-position = Vector2(0, 220)
-script = ExtResource("2_ivhrp")
-Item = ExtResource("3_wrxxm")

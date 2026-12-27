@@ -21,9 +21,7 @@ public partial class ResourceSpawner : Node2D
 	private void SpawnItem(Item item)
 	{
 		item.Position = GetRandomPosition();
-		var instance = Item.Instantiate();
-		
-		AddChild(instance);
+		AddChild(item);
 	}
 
 	private Vector2 GetRandomPosition()

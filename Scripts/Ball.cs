@@ -5,24 +5,26 @@ namespace ToyBoxJam2026;
 
 public partial class Ball : RigidBody2D
 {
-	private const float SPEED = 3500;
+	[Export] public float Speed = 3500;
 	private Vector2 _lastPosition;
 	
 	private const int CancelRadius = 30;
 	private const float MaxRayLength = 100f;
+	private const int RayOffsetFromMeshCenter = 40;
 	
 	private bool _dragging;
 	private bool _alreadyLaunched;
 
+	[Export] private MeshInstance2D _mesh;
+	[Export] private RayCast2D _ray;
+	[Export] private Line2D _line;
+
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (_alreadyLaunched)
+		if (_alreadyLaunched || _mesh == null || _ray == null || _line == null)
 		{
 			return;
 		}
-		
-		MeshInstance2D mesh = GetNode<MeshInstance2D>("MeshInstance2D");
-		RayCast2D ray = GetNode<RayCast2D>("RayCast2D");
 		
 		if (@event is InputEventMouseButton mouseEvent && mouseEvent.ButtonIndex == MouseButton.Left)
 		{
@@ -35,10 +37,12 @@ public partial class Ball : RigidBody2D
 			{
 				_dragging = false;
 
-				if ((ray.TargetPosition - ray.ToLocal(GetGlobalMousePosition())).Length() >= CancelRadius)
+				if ((_mesh.GlobalPosition - GetGlobalMousePosition()).Length() >= CancelRadius)
 				{
-					LaunchBall(ray);
+					LaunchBall(_ray);
 				}
+				
+				_line.ClearPoints();
 				
 				GD.Print("Dragging: " + _dragging);
 			}
@@ -47,20 +51,24 @@ public partial class Ball : RigidBody2D
 		{
 			if (@event is InputEventMouseMotion && _dragging)
 			{
-				ray.Position = mesh.Position;
+				Vector2 normalizedLocalMousePosition = ToLocal(GetGlobalMousePosition()).Normalized();
+				float localMousePositionLength = ToLocal(GetGlobalMousePosition()).Length() >= MaxRayLength ? 
+					MaxRayLength : ToLocal(GetGlobalMousePosition()).Length();
 				
-				Vector2 normalizedLocalMousePosition = ray.ToLocal(GetGlobalMousePosition()).Normalized();
-				float localMousePositionLength = ray.ToLocal(GetGlobalMousePosition()).Length() >= MaxRayLength ? 
-					MaxRayLength : ray.ToLocal(GetGlobalMousePosition()).Length();
+				_ray.Position = normalizedLocalMousePosition * RayOffsetFromMeshCenter * -1;
+				_ray.TargetPosition = localMousePositionLength * normalizedLocalMousePosition * -1;
+
+				_line.ClearPoints();
 				
-				ray.TargetPosition = localMousePositionLength * normalizedLocalMousePosition * -1;
+				_line.AddPoint(_line.ToLocal(_ray.ToGlobal(Vector2.Zero)));
+				_line.AddPoint(_line.ToLocal(_ray.ToGlobal(_ray.TargetPosition)));
 			}
 		}
 	}
 
 	private void LaunchBall(RayCast2D ray)
 	{
-		LinearVelocity = ray.TargetPosition / MaxRayLength * SPEED;
+		LinearVelocity = ray.TargetPosition / MaxRayLength * Speed;
 		_alreadyLaunched = true;
 	}
 }
