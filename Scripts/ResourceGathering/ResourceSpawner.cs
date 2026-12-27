@@ -4,25 +4,53 @@ namespace ToyBoxJam2026.Scripts.ResourceGathering;
 
 public partial class ResourceSpawner : Node2D
 {
-	[Export] public PackedScene ItemScene;
-	[Export] public int ItemsToSpawn;
+	[Export] public PackedScene WoodScene;
+	[Export] public PackedScene FoodScene;
+	[Export] public PackedScene IronScene;
+	
+	[Export] public int WoodToSpawn;
+	[Export] public int FoodToSpawn;
+	[Export] public int IronToSpawn;
+	
 	[Export] public int BorderLength;
 
 	private const int ItemRadius = 20;
 	
 	public override void _Ready()
 	{
-		for (int i = 0; i < ItemsToSpawn; i++)
+		for (int i = 0; i < WoodToSpawn; i++)
 		{
-			SpawnItem();
+			SpawnWood();
+		}
+		for (int i = 0; i < FoodToSpawn; i++)
+		{
+			SpawnFood();
+		}
+		for (int i = 0; i < IronToSpawn; i++)
+		{
+			SpawnIron();
 		}
 	}
 
-	private void SpawnItem()
+	private void SpawnWood()
 	{
-		Resources.BaseResource item = ItemScene.Instantiate<Resources.BaseResource>();
-		item.Position = GetRandomPosition();
-		AddChild(item);
+		Resources.WoodResource wood = WoodScene.Instantiate<Resources.WoodResource>();
+		wood.Position = GetRandomPosition();
+		AddChild(wood);
+	}
+
+	public void SpawnFood()
+	{
+		Resources.FoodResource food = FoodScene.Instantiate<Resources.FoodResource>();
+		food.Position = GetRandomPosition();
+		AddChild(food);
+	}
+
+	public void SpawnIron()
+	{
+		Resources.IronResource iron = IronScene.Instantiate<Resources.IronResource>();
+		iron.Position = GetRandomPosition();
+		AddChild(iron);
 	}
 
 	private Vector2 GetRandomPosition()

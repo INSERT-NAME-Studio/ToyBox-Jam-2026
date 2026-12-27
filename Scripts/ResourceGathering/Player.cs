@@ -1,10 +1,11 @@
 using Godot;
+using ToyBoxJam2026.Scripts.ResourceGathering.Resources;
 
 namespace ToyBoxJam2026.Scripts.ResourceGathering;
 
 public partial class Player : RigidBody2D
 {
-	[Signal] public delegate void CollidedWithItemEventHandler();
+	[Signal] public delegate void CollidedWithItemEventHandler(BaseResource baseResource);
 	
 	[Export] public float Speed;
 	[Export] public int MaxRayLength;
@@ -19,9 +20,9 @@ public partial class Player : RigidBody2D
 	[Export] private LaunchDirection _ray;
 	[Export] private LaunchDirectionVisual _line;
 
-	public void OnCollisionWithItem()
+	public void OnCollisionWithItem(BaseResource baseResource)
 	{
-		EmitSignal(SignalName.CollidedWithItem);
+		EmitSignal(SignalName.CollidedWithItem, baseResource);
 	}
 	
 	public override void _UnhandledInput(InputEvent @event)

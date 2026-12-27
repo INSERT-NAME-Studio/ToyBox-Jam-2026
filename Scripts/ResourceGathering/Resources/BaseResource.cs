@@ -11,7 +11,7 @@ public partial class BaseResource : Area2D
 			return;
 		}
 		
-		player.OnCollisionWithItem();
+		player.OnCollisionWithItem(this);
 		QueueFree();
 	}
 }
