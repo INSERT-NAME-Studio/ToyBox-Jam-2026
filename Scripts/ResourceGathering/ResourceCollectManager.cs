@@ -14,10 +14,13 @@ public partial class ResourceCollectManager : Node2D
 	[Export] public Label WoodCollectedLabel;
 	[Export] public Label FoodCollectedLabel;
 	[Export] public Label IronCollectedLabel;
+
+	[Export] public Label FinishedLabel;
 	
 	public override void _Ready()
 	{
 		Player.CollidedWithItem += OnPlayerCollision;
+		Player.ResourceGatheringFinished += OnResourceGatheringFinished;
 	}
 
 	private void OnPlayerCollision(BaseResource baseResource)
@@ -41,5 +44,10 @@ public partial class ResourceCollectManager : Node2D
 		{
 			GD.PrintErr("Man, what was that thing? (Player collided with unknown resources)");
 		}
+	}
+
+	private void OnResourceGatheringFinished()
+	{
+		FinishedLabel.SetVisible(true);
 	}
 }

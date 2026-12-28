@@ -6,20 +6,48 @@ namespace ToyBoxJam2026.Scripts.ResourceGathering;
 public partial class Player : RigidBody2D
 {
 	[Signal] public delegate void CollidedWithItemEventHandler(BaseResource baseResource);
+	[Signal] public delegate void ResourceGatheringFinishedEventHandler();
 	
 	[Export] public float Speed;
 	[Export] public int MaxRayLength;
 	
 	private const int CancelRadius = 30;
 	private const int RayOffsetFromMeshCenter = 40;
-	
+
+	private const float StopVelocityThreshold = 3.0f;
+	private const float WaitFromLaunchTime = 0.1f;
+
+	private float _timePassed;
 	private bool _dragging;
 	private bool _alreadyLaunched;
+	private bool _moveFinished;
 
 	[Export] private AnimatedSprite2D _animatedSprite;
-	[Export] private LaunchDirection _ray;
+	[Export] private LaunchDirection _direction;
 	[Export] private LaunchDirectionVisual _line;
-	
+
+	public override void _PhysicsProcess(double delta)
+	{
+		if (!_alreadyLaunched || _moveFinished)
+		{
+			return;
+		}
+		
+		_timePassed += (float)delta;
+
+		if (_timePassed < WaitFromLaunchTime)
+		{
+			return;
+		}
+
+		if (LinearVelocity.Length() <= StopVelocityThreshold)
+		{
+			LinearVelocity = Vector2.Zero;
+			_moveFinished = true;
+			EmitSignal(SignalName.ResourceGatheringFinished);
+		}
+	}
+
 	public void OnCollisionWithItem(BaseResource baseResource)
 	{
 		EmitSignal(SignalName.CollidedWithItem, baseResource);
@@ -27,7 +55,7 @@ public partial class Player : RigidBody2D
 	
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (_alreadyLaunched || _animatedSprite == null || _ray == null || _line == null)
+		if (_alreadyLaunched || _animatedSprite == null || _direction == null || _line == null)
 		{
 			return;
 		}
@@ -44,7 +72,9 @@ public partial class Player : RigidBody2D
 
 				if ((_animatedSprite.GlobalPosition - GetGlobalMousePosition()).Length() >= CancelRadius)
 				{
-					LaunchBall(_ray);
+					LaunchPlayer(_direction);
+					
+					_alreadyLaunched = true;
 				}
 				
 				_line.ClearPoints();
@@ -57,14 +87,13 @@ public partial class Player : RigidBody2D
 				return;
 			}
 			
-			_ray.UpdateRay(MaxRayLength, RayOffsetFromMeshCenter);
-			_line.UpdateLine(_ray);
+			_direction.UpdateRay(MaxRayLength, RayOffsetFromMeshCenter);
+			_line.UpdateLine(_direction);
 		}
 	}
 
-	private void LaunchBall(RayCast2D ray)
+	private void LaunchPlayer(RayCast2D direction)
 	{
-		LinearVelocity = ray.TargetPosition / MaxRayLength * Speed;
-		_alreadyLaunched = true;
+		LinearVelocity = direction.TargetPosition / MaxRayLength * Speed;
 	}
 }

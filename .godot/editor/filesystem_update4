@@ -1,11 +1,11 @@
 res://Scripts/ResourceGathering/Resources/BaseResource.cs
-res://Scripts/ResourceGathering/Resources/WoodResource.cs
 res://Scripts/ResourceGathering/Resources/IronResource.cs
 res://Scripts/ResourceGathering/Resources/FoodResource.cs
+res://Scripts/ResourceGathering/Resources/WoodResource.cs
 res://Scripts/ResourceGathering/ResourceSpawner.cs
 res://Scripts/ResourceGathering/LaunchDirectionVisual.cs
 res://Scripts/ResourceGathering/LaunchDirection.cs
 res://Scripts/ResourceGathering/Player.cs
 res://Scripts/ResourceGathering/ResourceCollectManager.cs
-res://Scenes/ResourceGathering/Player.tscn
 res://Scenes/ResourceGathering/ResourceCollect.tscn
+res://Scenes/ResourceGathering/Player.tscn
