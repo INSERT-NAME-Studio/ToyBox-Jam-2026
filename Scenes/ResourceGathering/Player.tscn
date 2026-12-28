@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bdi4kcu287hht" path="res://Assets/spaceman_dor_16.png" id="2_sdohp"]
 [ext_resource type="Script" uid="uid://kpkmsosqyfpp" path="res://Scripts/ResourceGathering/LaunchDirection.cs" id="2_sr3km"]
 [ext_resource type="Script" uid="uid://cdct6cmb7mo5f" path="res://Scripts/ResourceGathering/LaunchDirectionVisual.cs" id="3_oly7h"]
+[ext_resource type="AudioStream" uid="uid://c1gxe6ek8ak2a" path="res://Assets/Sounds/dc_sfx_19.wav" id="5_d0n62"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wtcfe"]
 bounce = 0.65
@@ -72,6 +73,8 @@ point_count = 4
 [node name="Ball" type="RigidBody2D" unique_id=995831825 node_paths=PackedStringArray("_playerSprite", "_playerOutline", "_direction", "_line")]
 physics_material_override = SubResource("PhysicsMaterial_wtcfe")
 gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 1
 linear_damp = 1.0
 script = ExtResource("1_3tj6u")
 Speed = 3500.0
@@ -80,6 +83,7 @@ _playerSprite = NodePath("PlayerSprite")
 _playerOutline = NodePath("PlayerOutline")
 _direction = NodePath("LaunchDirection")
 _line = NodePath("LaunchDirectionVisual")
+_collisionSound = ExtResource("5_d0n62")
 
 [node name="PlayerOutline" type="AnimatedSprite2D" parent="." unique_id=921688436]
 modulate = Color(0, 0, 0, 1)
@@ -109,3 +113,7 @@ end_cap_mode = 2
 sharp_limit = 1.0
 round_precision = 2
 script = ExtResource("3_oly7h")
+
+[node name="CollisionSound" type="AudioStreamPlayer" parent="." unique_id=935612542]
+stream = ExtResource("5_d0n62")
+volume_db = 5.0

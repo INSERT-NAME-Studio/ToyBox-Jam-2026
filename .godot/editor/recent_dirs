@@ -1,7 +1,6 @@
-res://Assets/
-res://Shaders/
-res://Scripts/ResourceGathering/Resources/
 res://Scripts/ResourceGathering/
+res://Assets/
+res://Scripts/ResourceGathering/Resources/
 res://Scenes/ResourceGathering/Resources/
 res://Scenes/
 res://

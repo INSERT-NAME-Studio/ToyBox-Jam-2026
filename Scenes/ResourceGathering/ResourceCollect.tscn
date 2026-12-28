@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://oouwyifldjiq" path="res://Scenes/ResourceGathering/Resources/IronResource.tscn" id="7_x1far"]
 [ext_resource type="FontFile" uid="uid://b3n40o1ydd3mi" path="res://Assets/Fonts/upheaval/upheavtt.ttf" id="8_bagh6"]
 [ext_resource type="Script" uid="uid://bsy5drxh8qhun" path="res://Scripts/ResourceGathering/FinishedLabel.cs" id="9_x1far"]
+[ext_resource type="AudioStream" uid="uid://dmcc5j7j5ncrx" path="res://Assets/Sounds/chilltown.wav" id="10_looxi"]
+[ext_resource type="Script" uid="uid://fj1y3qxpjy7x" path="res://Scripts/ResourceGathering/MusicPlayer.cs" id="11_7e633"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wg3do"]
 texture = ExtResource("2_rif4h")
@@ -1740,3 +1742,10 @@ theme_override_font_sizes/font_size = 40
 text = "Iron Collected: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1159354239]
+stream = ExtResource("10_looxi")
+autoplay = true
+script = ExtResource("11_7e633")
+
+[connection signal="body_exited" from="Logic/Player" to="Logic/Player" method="OnPlayerBodyEntered"]

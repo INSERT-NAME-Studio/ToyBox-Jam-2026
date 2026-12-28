@@ -28,6 +28,8 @@ public partial class Player : RigidBody2D
 	[Export] private LaunchDirection _direction;
 	[Export] private LaunchDirectionVisual _line;
 
+	[Export] private AudioStream _collisionSound;
+
 	public override void _Ready()
 	{
 		PlayIdleAnimation();
@@ -54,11 +56,6 @@ public partial class Player : RigidBody2D
 			PlayIdleAnimation();
 			EmitSignal(SignalName.ResourceGatheringFinished);
 		}
-	}
-
-	public void OnCollisionWithItem(BaseResource baseResource)
-	{
-		EmitSignal(SignalName.CollidedWithItem, baseResource);
 	}
 	
 	public override void _UnhandledInput(InputEvent @event)
@@ -100,6 +97,21 @@ public partial class Player : RigidBody2D
 		}
 	}
 
+	public void OnCollisionWithItem(BaseResource baseResource)
+	{
+		EmitSignal(SignalName.CollidedWithItem, baseResource);
+	}
+
+	public void OnPlayerBodyEntered(Node body)
+	{
+		if (body is not TileMapLayer tileMapLayer)
+		{
+			return;
+		}
+		
+		PlayOneShotSound();
+	}
+
 	private void LaunchPlayer(RayCast2D direction)
 	{
 		LinearVelocity = direction.TargetPosition / MaxRayLength * Speed;
@@ -115,5 +127,19 @@ public partial class Player : RigidBody2D
 	{
 		_playerSprite.Play("Running");
 		_playerOutline.Play("Running");
+	}
+
+	private void PlayOneShotSound()
+	{
+		var sfx = new AudioStreamPlayer
+		{
+			Stream = _collisionSound,
+			VolumeDb = 5,
+			PitchScale = (float)GD.RandRange(0.9, 1.1)
+		};
+		
+		GetTree().CurrentScene.AddChild(sfx);
+		sfx.Finished += sfx.QueueFree;
+		sfx.Play();
 	}
 }
