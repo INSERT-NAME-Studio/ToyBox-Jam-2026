@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://d3s0lkfu3rwjb" path="res://Scenes/ResourceGathering/Resources/FoodResource.tscn" id="6_bagh6"]
 [ext_resource type="PackedScene" uid="uid://oouwyifldjiq" path="res://Scenes/ResourceGathering/Resources/IronResource.tscn" id="7_x1far"]
 [ext_resource type="FontFile" uid="uid://b3n40o1ydd3mi" path="res://Assets/Fonts/upheaval/upheavtt.ttf" id="8_bagh6"]
+[ext_resource type="Script" uid="uid://bsy5drxh8qhun" path="res://Scripts/ResourceGathering/FinishedLabel.cs" id="9_x1far"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wg3do"]
 texture = ExtResource("2_rif4h")
@@ -1584,6 +1585,42 @@ texture = ExtResource("2_rif4h")
 [sub_resource type="TileSet" id="TileSet_kyb8h"]
 sources/0 = SubResource("TileSetAtlasSource_x1far")
 
+[sub_resource type="Animation" id="Animation_bagh6"]
+resource_name = "Finished"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FinishedLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-5, 5),
+"update": 0,
+"values": [Vector2(580, -100), Vector2(580, 452)]
+}
+
+[sub_resource type="Animation" id="Animation_x1far"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FinishedLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(580, 452)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cl5uw"]
+_data = {
+&"Finished": SubResource("Animation_bagh6"),
+&"RESET": SubResource("Animation_x1far")
+}
+
 [node name="ResourceGatheringMinigame" type="Node2D" unique_id=1713505487 node_paths=PackedStringArray("Player", "WoodCollectedLabel", "FoodCollectedLabel", "IronCollectedLabel", "FinishedLabel")]
 script = ExtResource("1_8gtx1")
 Player = NodePath("Logic/Player")
@@ -1643,12 +1680,13 @@ WoodToSpawn = 4
 FoodToSpawn = 4
 IronToSpawn = 4
 
-[node name="FinishedLabel" type="Label" parent="." unique_id=392967594]
+[node name="FinishedLabel" type="Label" parent="." unique_id=392967594 node_paths=PackedStringArray("AnimationPlayer")]
 visible = false
 offset_left = 580.0
 offset_top = 452.0
-offset_right = 839.0
+offset_right = 881.0
 offset_bottom = 540.0
+size_flags_horizontal = 4
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 30
 theme_override_fonts/font = ExtResource("8_bagh6")
@@ -1656,6 +1694,12 @@ theme_override_font_sizes/font_size = 64
 text = "Finished"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("9_x1far")
+AnimationPlayer = NodePath("LabelAnimator")
+
+[node name="LabelAnimator" type="AnimationPlayer" parent="FinishedLabel" unique_id=1402699938]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_cl5uw")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=517420595]
 offset_left = 89.0

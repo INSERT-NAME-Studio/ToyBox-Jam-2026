@@ -15,7 +15,7 @@ public partial class ResourceCollectManager : Node2D
 	[Export] public Label FoodCollectedLabel;
 	[Export] public Label IronCollectedLabel;
 
-	[Export] public Label FinishedLabel;
+	[Export] public FinishedLabel FinishedLabel;
 	
 	public override void _Ready()
 	{
@@ -49,5 +49,6 @@ public partial class ResourceCollectManager : Node2D
 	private void OnResourceGatheringFinished()
 	{
 		FinishedLabel.SetVisible(true);
+		FinishedLabel.PlayFinishedAnimation();
 	}
 }

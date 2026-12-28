@@ -14,3 +14,4 @@ res://Scenes/ResourceGathering/Resources/FoodResource.tscn
 res://Scenes/ResourceGathering/Resources/WoodResource.tscn
 res://Scenes/ResourceGathering/Resources/IronResource.tscn
 res://Scenes/ResourceGathering/Resources/BaseResource.tscn
+res://Scripts/ResourceGathering/FinishedLabel.cs

@@ -11,4 +11,7 @@
   <ItemGroup>
     <EmbeddedResource Remove="Scripts\ResourceGatheringMinigame\**" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Scenes\ResourceGathering\" />
+  </ItemGroup>
 </Project>
