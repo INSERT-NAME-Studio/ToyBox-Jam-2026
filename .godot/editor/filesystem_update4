@@ -9,3 +9,8 @@ res://Scripts/ResourceGathering/Player.cs
 res://Scripts/ResourceGathering/ResourceCollectManager.cs
 res://Scenes/ResourceGathering/ResourceCollect.tscn
 res://Scenes/ResourceGathering/Player.tscn
+res://Shaders/Outline.gdshader
+res://Scenes/ResourceGathering/Resources/FoodResource.tscn
+res://Scenes/ResourceGathering/Resources/WoodResource.tscn
+res://Scenes/ResourceGathering/Resources/IronResource.tscn
+res://Scenes/ResourceGathering/Resources/BaseResource.tscn

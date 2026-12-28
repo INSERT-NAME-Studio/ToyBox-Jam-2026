@@ -1,8 +1,8 @@
 TileMapLayer
+Node2D
 Panel
 Label
 Control
-Node2D
 HBoxContainer
 AnimatedSprite2D
 Sprite2D

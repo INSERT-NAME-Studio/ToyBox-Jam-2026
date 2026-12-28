@@ -2,13 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Scenes/ResourceGathering/Resources/BaseResource.tscn" id="1_p5vt0"]
 [ext_resource type="Script" uid="uid://c8lrwlhk52vfx" path="res://Scripts/ResourceGathering/Resources/FoodResource.cs" id="2_2c3nk"]
-[ext_resource type="Texture2D" uid="uid://dccfku3gqkifp" path="res://Assets/2026_sprites_16x16_scale_1.png" id="2_huggt"]
+[ext_resource type="Texture2D" uid="uid://g63pt82fvw2o" path="res://Assets/tbjTHATS_A_LOT_OF_CHICKENS_-_transp_1-1.png" id="3_2c3nk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d0n62"]
 
 [node name="FoodResource" unique_id=1276979666 instance=ExtResource("1_p5vt0")]
 script = ExtResource("2_2c3nk")
 
-[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=448204887]
-scale = Vector2(3, 3)
-texture = ExtResource("2_huggt")
+[node name="Shadow" type="Sprite2D" parent="." index="0" unique_id=681964137]
+modulate = Color(0, 0, 0, 1)
+material = SubResource("ShaderMaterial_d0n62")
+position = Vector2(5, -18.000002)
+scale = Vector2(5, 5)
+texture = ExtResource("3_2c3nk")
 region_enabled = true
-region_rect = Rect2(96, 112, 16, 16)
+region_rect = Rect2(0, 64, 16, 16)
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=448204887]
+material = SubResource("ShaderMaterial_d0n62")
+position = Vector2(3.5999985, -14)
+scale = Vector2(4, 4)
+texture = ExtResource("3_2c3nk")
+region_enabled = true
+region_rect = Rect2(0, 64, 16, 16)

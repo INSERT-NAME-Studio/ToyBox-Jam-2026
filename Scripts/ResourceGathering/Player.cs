@@ -22,9 +22,16 @@ public partial class Player : RigidBody2D
 	private bool _alreadyLaunched;
 	private bool _moveFinished;
 
-	[Export] private AnimatedSprite2D _animatedSprite;
+	[Export] private AnimatedSprite2D _playerSprite;
+	[Export] private AnimatedSprite2D _playerOutline;
+	
 	[Export] private LaunchDirection _direction;
 	[Export] private LaunchDirectionVisual _line;
+
+	public override void _Ready()
+	{
+		PlayIdleAnimation();
+	}
 
 	public override void _PhysicsProcess(double delta)
 	{
@@ -44,6 +51,7 @@ public partial class Player : RigidBody2D
 		{
 			LinearVelocity = Vector2.Zero;
 			_moveFinished = true;
+			PlayIdleAnimation();
 			EmitSignal(SignalName.ResourceGatheringFinished);
 		}
 	}
@@ -55,7 +63,7 @@ public partial class Player : RigidBody2D
 	
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (_alreadyLaunched || _animatedSprite == null || _direction == null || _line == null)
+		if (_alreadyLaunched || _playerSprite == null || _direction == null || _line == null)
 		{
 			return;
 		}
@@ -70,10 +78,10 @@ public partial class Player : RigidBody2D
 			{
 				_dragging = false;
 
-				if ((_animatedSprite.GlobalPosition - GetGlobalMousePosition()).Length() >= CancelRadius)
+				if ((_playerSprite.GlobalPosition - GetGlobalMousePosition()).Length() >= CancelRadius)
 				{
 					LaunchPlayer(_direction);
-					
+					PlayRunningAnimation();
 					_alreadyLaunched = true;
 				}
 				
@@ -95,5 +103,17 @@ public partial class Player : RigidBody2D
 	private void LaunchPlayer(RayCast2D direction)
 	{
 		LinearVelocity = direction.TargetPosition / MaxRayLength * Speed;
+	}
+	
+	private void PlayIdleAnimation()
+	{
+		_playerSprite.Play("Idle");
+		_playerOutline.Play("Idle");
+	}
+
+	private void PlayRunningAnimation()
+	{
+		_playerSprite.Play("Running");
+		_playerOutline.Play("Running");
 	}
 }

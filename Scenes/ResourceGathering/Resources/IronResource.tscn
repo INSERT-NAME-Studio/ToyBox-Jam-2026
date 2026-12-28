@@ -7,8 +7,17 @@
 [node name="IronResource" unique_id=1276979666 instance=ExtResource("1_jpx76")]
 script = ExtResource("2_l2362")
 
-[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=293458477]
-scale = Vector2(2.2, 2.2)
+[node name="Sprite2D2" type="Sprite2D" parent="." index="0" unique_id=1451319619]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(0, -2)
+scale = Vector2(4, 4)
+texture = ExtResource("2_y8lbo")
+region_enabled = true
+region_rect = Rect2(208, 112, 16, 16)
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=293458477]
+position = Vector2(0, -1.9999999)
+scale = Vector2(3.5, 3.5)
 texture = ExtResource("2_y8lbo")
 region_enabled = true
 region_rect = Rect2(208, 112, 16, 16)

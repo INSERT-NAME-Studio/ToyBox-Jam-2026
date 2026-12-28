@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://m342qtytdovo" path="res://Scripts/ResourceGathering/Resources/BaseResource.cs" id="1_j8nhb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_io2q0"]
-radius = 26.076809
+radius = 45.0
 
 [node name="Resource" type="Area2D" unique_id=1276979666]
 script = ExtResource("1_j8nhb")

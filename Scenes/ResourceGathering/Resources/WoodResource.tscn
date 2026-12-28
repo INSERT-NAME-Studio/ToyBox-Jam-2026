@@ -3,15 +3,27 @@
 [ext_resource type="PackedScene" uid="uid://68jc1ptwuvfu" path="res://Scenes/ResourceGathering/Resources/BaseResource.tscn" id="1_yu4g2"]
 [ext_resource type="Script" uid="uid://c4wva03nam1y0" path="res://Scripts/ResourceGathering/Resources/WoodResource.cs" id="2_2yr1e"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ckxv1"]
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o48gf"]
 load_path = "res://.godot/imported/2026_sprites_16x16_scale_1.png-b6595fe80f2b05cf22d17e198c43f5b1.ctex"
 
 [node name="WoodResource" unique_id=1276979666 instance=ExtResource("1_yu4g2")]
 script = ExtResource("2_2yr1e")
 
-[node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=94407988]
+[node name="Shadow" type="Sprite2D" parent="." index="0" unique_id=5478232]
+modulate = Color(0, 0, 0, 1)
+material = SubResource("ShaderMaterial_ckxv1")
 rotation = 1.5707964
-scale = Vector2(3, 3)
+scale = Vector2(5, 5)
+texture = SubResource("CompressedTexture2D_o48gf")
+region_enabled = true
+region_rect = Rect2(48, 208, 16, 16)
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=94407988]
+material = SubResource("ShaderMaterial_ckxv1")
+rotation = 1.5707964
+scale = Vector2(4.3, 4.3)
 texture = SubResource("CompressedTexture2D_o48gf")
 region_enabled = true
 region_rect = Rect2(48, 208, 16, 16)
