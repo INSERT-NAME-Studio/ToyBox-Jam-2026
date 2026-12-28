@@ -12,9 +12,8 @@ public partial class ResourceSpawner : Node2D
 	[Export] public int FoodToSpawn;
 	[Export] public int IronToSpawn;
 	
-	[Export] public int BorderLength;
-
-	private const int ItemRadius = 20;
+	private const int BorderLength = 80;
+	private const int ItemRadius = 45;
 	
 	public override void _Ready()
 	{

@@ -1631,6 +1631,8 @@ anchor_mode = 0
 
 [node name="Player" parent="Logic" unique_id=995831825 instance=ExtResource("2_xgxwc")]
 position = Vector2(720, 804)
+Speed = 2500.0
+MaxRayLength = 150
 
 [node name="Resource Spawner" type="Node2D" parent="Logic" unique_id=4274011]
 script = ExtResource("3_rif4h")
@@ -1640,7 +1642,6 @@ IronScene = ExtResource("7_x1far")
 WoodToSpawn = 4
 FoodToSpawn = 4
 IronToSpawn = 4
-BorderLength = 80
 
 [node name="FinishedLabel" type="Label" parent="." unique_id=392967594]
 visible = false
