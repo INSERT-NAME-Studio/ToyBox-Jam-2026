@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://420gxxydnmem" path="res://Scenes/ResourceGathering/Resources/WoodResource.tscn" id="5_wg3do"]
 [ext_resource type="PackedScene" uid="uid://d3s0lkfu3rwjb" path="res://Scenes/ResourceGathering/Resources/FoodResource.tscn" id="6_bagh6"]
 [ext_resource type="PackedScene" uid="uid://oouwyifldjiq" path="res://Scenes/ResourceGathering/Resources/IronResource.tscn" id="7_x1far"]
+[ext_resource type="FontFile" uid="uid://b3n40o1ydd3mi" path="res://Assets/Fonts/upheaval/upheavtt.ttf" id="8_bagh6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wg3do"]
 texture = ExtResource("2_rif4h")
@@ -1059,12 +1060,6 @@ texture = ExtResource("2_rif4h")
 [sub_resource type="TileSet" id="TileSet_kyb8h"]
 sources/0 = SubResource("TileSetAtlasSource_x1far")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wg3do"]
-texture = ExtResource("2_rif4h")
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-region_rect = Rect2(160, 208, 16, 16)
-
 [node name="ResourceGatheringMinigame" type="Node2D" unique_id=1713505487 node_paths=PackedStringArray("Player", "WoodCollectedLabel", "FoodCollectedLabel", "IronCollectedLabel", "FinishedLabel")]
 script = ExtResource("1_8gtx1")
 Player = NodePath("Logic/Player")
@@ -1118,48 +1113,49 @@ offset_top = 452.0
 offset_right = 839.0
 offset_bottom = 540.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 40
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("8_bagh6")
 theme_override_font_sizes/font_size = 64
 text = "Finished"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Panel" type="Panel" parent="." unique_id=1722500712]
-visible = false
-custom_minimum_size = Vector2(1440, 150)
-offset_left = 5.0
-offset_top = 957.0
-offset_right = 1445.0
-offset_bottom = 1107.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_wg3do")
-
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=517420595]
-offset_left = 92.0
+offset_left = 89.0
 offset_top = 970.0
-offset_right = 1513.0
+offset_right = 1510.0
 offset_bottom = 1034.0
-theme_override_constants/separation = 60
+theme_override_constants/separation = 50
 
 [node name="WoodCollectedLabel" type="Label" parent="HBoxContainer" unique_id=1442460864]
+custom_minimum_size = Vector2(390, 0)
+custom_maximum_size = Vector2(390, -1)
 layout_mode = 2
-theme_override_constants/outline_size = 25
-theme_override_font_sizes/font_size = 46
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("8_bagh6")
+theme_override_font_sizes/font_size = 40
 text = "Wood Collected: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="FoodCollectedLabel" type="Label" parent="HBoxContainer" unique_id=1889090604]
+custom_minimum_size = Vector2(390, 0)
+custom_maximum_size = Vector2(390, -1)
 layout_mode = 2
-theme_override_constants/outline_size = 25
-theme_override_font_sizes/font_size = 46
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("8_bagh6")
+theme_override_font_sizes/font_size = 40
 text = "Food Collected: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="IronCollectedLabel" type="Label" parent="HBoxContainer" unique_id=1347546473]
+custom_minimum_size = Vector2(390, 0)
+custom_maximum_size = Vector2(390, -1)
 layout_mode = 2
-theme_override_constants/outline_size = 25
-theme_override_font_sizes/font_size = 46
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("8_bagh6")
+theme_override_font_sizes/font_size = 40
 text = "Iron Collected: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
