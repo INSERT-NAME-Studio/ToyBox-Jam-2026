@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://dvunso06omt7m"]
+
+[ext_resource type="Script" uid="uid://dyc2aq8cuadkt" path="res://Scripts/Hub/UpgradeDefinition.cs" id="1_gwawn"]
+[ext_resource type="Texture2D" uid="uid://2j1el4vpyn2t" path="res://Scripts/Hub/Icons/wood_icon.tres" id="1_njvq2"]
+[ext_resource type="Texture2D" uid="uid://qiibkysbsrbf" path="res://Scripts/Hub/Icons/windmill_icon.tres" id="2_3af64"]
+[ext_resource type="Texture2D" uid="uid://nr06150q2gbw" path="res://Scripts/Hub/Icons/blades_icon.tres" id="3_2pf7v"]
+
+[resource]
+script = ExtResource("1_gwawn")
+DisplayName = "Windmill"
+Description = "Increases ball launch speed."
+Icon = ExtResource("2_3af64")
+OverlayIcon = ExtResource("3_2pf7v")
+SpinOverlay = true
+CostIcon = ExtResource("1_njvq2")
+metadata/_custom_type_script = "uid://dyc2aq8cuadkt"

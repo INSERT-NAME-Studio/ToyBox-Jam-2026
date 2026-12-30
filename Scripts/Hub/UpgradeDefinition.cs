@@ -17,9 +17,6 @@ public partial class UpgradeDefinition : Resource
 	[Export(PropertyHint.Range, "0,99,1")] public int MaxLevel { get; set; } = 5;
 
 	[Export] public Texture2D Icon { get; set; }
-	[Export] public Texture2D CostIcon { get; set; }
-
-	[Export] public Texture2D Icon { get; set; }
 	[Export] public Texture2D OverlayIcon { get; set; }
 	[Export] public bool SpinOverlay { get; set; }
 	[Export] public Texture2D CostIcon { get; set; }

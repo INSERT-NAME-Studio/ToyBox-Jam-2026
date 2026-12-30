@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://cx2g7ewfsjrad"]
+
+[ext_resource type="Script" uid="uid://dyc2aq8cuadkt" path="res://Scripts/Hub/UpgradeDefinition.cs" id="1_mpbd3"]
+[ext_resource type="Texture2D" uid="uid://bekvjmur4anmr" path="res://Scripts/Hub/Icons/iron_icon.tres" id="1_sakrr"]
+[ext_resource type="Texture2D" uid="uid://cmn7ooqtwn6ky" path="res://Scripts/Hub/Icons/mine_icon.tres" id="2_f2rh2"]
+[ext_resource type="Texture2D" uid="uid://b016gx4lsmrmn" path="res://Scripts/Hub/Icons/pickaxe_icon.tres" id="3_8u2jr"]
+
+[resource]
+script = ExtResource("1_mpbd3")
+BuildingKind = 1
+DisplayName = "Mine"
+Description = "Bonus resources after each run."
+CostResource = 2
+CostStep = 3
+Icon = ExtResource("2_f2rh2")
+OverlayIcon = ExtResource("3_8u2jr")
+CostIcon = ExtResource("1_sakrr")
+metadata/_custom_type_script = "uid://dyc2aq8cuadkt"

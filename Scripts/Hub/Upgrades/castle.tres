@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://b1o3483d6woem"]
+
+[ext_resource type="Script" uid="uid://dyc2aq8cuadkt" path="res://Scripts/Hub/UpgradeDefinition.cs" id="1_ajeo8"]
+[ext_resource type="Texture2D" uid="uid://vy5l0r7svck4" path="res://Scripts/Hub/Icons/food_icon.tres" id="1_d2dgj"]
+[ext_resource type="Texture2D" uid="uid://y6gvxhj6bkdf" path="res://Scripts/Hub/Icons/castle_icon.tres" id="2_h2ul0"]
+
+[resource]
+script = ExtResource("1_ajeo8")
+BuildingKind = 2
+DisplayName = "Castle"
+Description = "Increases attack for boss battle."
+CostResource = 1
+Icon = ExtResource("2_h2ul0")
+CostIcon = ExtResource("1_d2dgj")
+metadata/_custom_type_script = "uid://dyc2aq8cuadkt"
