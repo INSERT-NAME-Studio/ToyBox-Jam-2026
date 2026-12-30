@@ -1623,13 +1623,14 @@ _data = {
 &"RESET": SubResource("Animation_x1far")
 }
 
-[node name="ResourceGatheringMinigame" type="Node2D" unique_id=1713505487 node_paths=PackedStringArray("Player", "WoodCollectedLabel", "FoodCollectedLabel", "IronCollectedLabel", "FinishedLabel")]
+[node name="ResourceGatheringMinigame" type="Node2D" unique_id=1713505487 node_paths=PackedStringArray("Player", "WoodCollectedLabel", "FoodCollectedLabel", "IronCollectedLabel", "FinishedLabel", "ContinueButton")]
 script = ExtResource("1_8gtx1")
 Player = NodePath("Logic/Player")
 WoodCollectedLabel = NodePath("HBoxContainer/WoodCollectedLabel")
 FoodCollectedLabel = NodePath("HBoxContainer/FoodCollectedLabel")
 IronCollectedLabel = NodePath("HBoxContainer/IronCollectedLabel")
 FinishedLabel = NodePath("FinishedLabel")
+ContinueButton = NodePath("ContinueButton")
 
 [node name="Logic" type="Node2D" parent="." unique_id=98609844]
 
@@ -1681,6 +1682,22 @@ IronScene = ExtResource("7_x1far")
 WoodToSpawn = 4
 FoodToSpawn = 4
 IronToSpawn = 4
+
+[node name="ContinueButton" type="Button" parent="." unique_id=1259504740]
+visible = false
+offset_left = 4.0
+offset_right = 1439.0
+offset_bottom = 1124.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("8_bagh6")
+theme_override_font_sizes/font_size = 32
+text = "Press any key to continue"
+
+[node name="LabelAnimator" type="AnimationPlayer" parent="ContinueButton" unique_id=293440634]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_cl5uw")
 
 [node name="FinishedLabel" type="Label" parent="." unique_id=392967594 node_paths=PackedStringArray("AnimationPlayer")]
 visible = false
