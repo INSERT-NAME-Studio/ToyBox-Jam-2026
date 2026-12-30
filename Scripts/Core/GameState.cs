@@ -1,5 +1,6 @@
 using Godot;
 using System;
+namespace ToyBoxJam2026.Scripts.Core;
 
 public enum ResourceKind
 {
