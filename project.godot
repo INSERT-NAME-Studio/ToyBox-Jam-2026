@@ -15,6 +15,10 @@ run/main_scene="res://Scenes/ResourceGathering/ResourceCollect.tscn"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameState="*uid://wykchbyhiobm"
+
 [display]
 
 window/size/viewport_width=1440
