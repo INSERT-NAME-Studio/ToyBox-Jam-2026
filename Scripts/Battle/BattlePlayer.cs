@@ -10,7 +10,7 @@ public partial class BattlePlayer : CharacterBody2D
 	public const int AscendingGravityMultiplayer = 2;
 	public const int DescendingGravityMultiplayer = 4;
 	public const int EarlyFallVelocityDivider = 8;
-	public const float StopingSpeed = Speed / 7f;
+	public const float StopingSpeed = Speed / 5f;
 	
 	//Weapon stuff
 	[Export] public Sprite2D Weapon;
@@ -28,11 +28,11 @@ public partial class BattlePlayer : CharacterBody2D
 				velocity.Y = JumpVelocity / EarlyFallVelocityDivider;
 			}
 			
-			velocity += GetGravity() * AscendingGravityMultiplayer * (float)delta;
+			velocity.Y += GetGravity().Y * AscendingGravityMultiplayer * (float)delta;
 		}
 		else if (!IsOnFloor() && velocity.Y >= 0)
 		{
-			velocity += GetGravity() * DescendingGravityMultiplayer * (float)delta;
+			velocity.Y += GetGravity().Y * DescendingGravityMultiplayer * (float)delta;
 		}
 
 		// Handle Jump.
