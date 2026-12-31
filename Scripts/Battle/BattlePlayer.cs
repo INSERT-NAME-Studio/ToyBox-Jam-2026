@@ -1,19 +1,33 @@
 using Godot;
-using System;
+
+namespace ToyBoxJam2026.Scripts.Battle;
 
 public partial class BattlePlayer : CharacterBody2D
 {
 	public const float Speed = 300.0f;
-	public const float JumpVelocity = -400.0f;
-
+	public const float JumpVelocity = -1000.0f;
+	public const int AscendingGravityMultiplayer = 2;
+	public const int DescendingGravityMultiplayer = 4;
+	public const int EarlyFallVelocityDivider = 8;
+	public const float StopingSpeed = Speed / 7f;
+	
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector2 velocity = Velocity;
 
 		// Add the gravity.
-		if (!IsOnFloor())
+		if (!IsOnFloor() && velocity.Y < 0)
 		{
-			velocity += GetGravity() * (float)delta;
+			if (Input.IsActionJustReleased("ui_accept"))
+			{
+				velocity.Y = JumpVelocity / EarlyFallVelocityDivider;
+			}
+			
+			velocity += GetGravity() * AscendingGravityMultiplayer * (float)delta;
+		}
+		else if (!IsOnFloor() && velocity.Y >= 0)
+		{
+			velocity += GetGravity() * DescendingGravityMultiplayer * (float)delta;
 		}
 
 		// Handle Jump.
@@ -31,7 +45,7 @@ public partial class BattlePlayer : CharacterBody2D
 		}
 		else
 		{
-			velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
+			velocity.X = Mathf.MoveToward(Velocity.X, 0, StopingSpeed);
 		}
 
 		Velocity = velocity;
