@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c3klig840j46f"]
+
+[ext_resource type="Script" uid="uid://yvihrticotbe" path="res://Scripts/Battle/BattlePlayer.cs" id="1_qh525"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lu41q"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lu41q"]
+radius = 21.0
+height = 76.0
+
+[node name="BattlePlayer" type="CharacterBody2D" unique_id=1524430070]
+script = ExtResource("1_qh525")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=153450239]
+position = Vector2(0, 1.0000052)
+scale = Vector2(38, 37.000004)
+mesh = SubResource("CapsuleMesh_lu41q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1725585295]
+shape = SubResource("CapsuleShape2D_lu41q")

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ToyBox-Jam-2026"
-run/main_scene="res://Scenes/ResourceGathering/ResourceCollect.tscn"
+run/main_scene="uid://362i25w4pvq8"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
