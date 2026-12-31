@@ -13,8 +13,8 @@ public partial class BattlePlayer : CharacterBody2D
 	public const float StopingSpeed = Speed / 5f;
 	
 	//Weapon stuff
-	[Export] public Sprite2D Weapon;
-	public const float WeaponCenterOffset = 100f;
+	[Export] public Weapon Weapon;
+	public const float WeaponCenterOffset = 75f;
 	
 	public override void _PhysicsProcess(double delta)
 	{
@@ -43,7 +43,7 @@ public partial class BattlePlayer : CharacterBody2D
 
 		// Get the input direction and handle the movement/deceleration.
 		// As good practice, you should replace UI actions with custom gameplay actions.
-		Vector2 direction = Input.GetVector("ui_left", "ui_right", "ui_up", "ui_down");
+		Vector2 direction = Input.GetVector("MoveLeft", "MoveRight", "ui_up", "ui_down");
 		if (direction != Vector2.Zero)
 		{
 			velocity.X = direction.X * Speed;
@@ -59,12 +59,21 @@ public partial class BattlePlayer : CharacterBody2D
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (@event is not InputEventMouseMotion mouseMotionEvent)
+		if (@event is not InputEventMouseMotion mouseMotionEvent || Weapon.Attacking)
 		{
 			return;
 		}
 
-		Vector2 localMouseNormal = ToLocal(mouseMotionEvent.GlobalPosition).Normalized();
+		Vector2 mousePosition = mouseMotionEvent.Position;
+		Vector2 localMousePosition = ToLocal(mousePosition);
+		Vector2 localMouseNormal = localMousePosition.Normalized();
+		
 		Weapon.Position = localMouseNormal * WeaponCenterOffset;
+		Weapon.LookAt(mousePosition);
+
+		if (localMousePosition.Length() < WeaponCenterOffset)
+		{
+			Weapon.RotationDegrees += 180;
+		}
 	}
 }

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dc1qvyb28nxqo"]
+
+[ext_resource type="Script" uid="uid://ce048cck457rk" path="res://Scripts/Battle/Weapon.cs" id="1_ms5jd"]
+[ext_resource type="Texture2D" uid="uid://dccfku3gqkifp" path="res://Assets/2026_sprites_16x16_scale_1.png" id="1_v7qcq"]
+
+[sub_resource type="Animation" id="Animation_ms5jd"]
+resource_name = "Attack"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Weapon:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.34906584, 1.134464]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Weapon:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.0000004, -24.999998), Vector2(2.999999, 27.999998)]
+}
+
+[sub_resource type="Animation" id="Animation_ksr4r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Weapon:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.7853981633974483]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Weapon:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3t2ic"]
+_data = {
+&"Attack": SubResource("Animation_ms5jd"),
+&"RESET": SubResource("Animation_ksr4r")
+}
+
+[node name="Weapon" type="Area2D" unique_id=1146887314 node_paths=PackedStringArray("AnimationPlayer", "AttackCollision")]
+script = ExtResource("1_ms5jd")
+AnimationPlayer = NodePath("AnimationPlayer")
+AttackCollision = NodePath("CollisionPolygon2D")
+
+[node name="Weapon" type="Sprite2D" parent="." unique_id=470852166]
+rotation = 0.7853982
+scale = Vector2(2.9999998, 2.9999998)
+texture = ExtResource("1_v7qcq")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(160, 16, 16, 16)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=891808738]
+visible = false
+polygon = PackedVector2Array(-30, 20, -30, -20, 35, -50, 35, 50)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1189782324]
+libraries/ = SubResource("AnimationLibrary_3t2ic")

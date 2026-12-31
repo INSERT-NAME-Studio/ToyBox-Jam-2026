@@ -1,4 +1,4 @@
-res://Scenes/Battle/BattlePlayer.tscn
+res://Scripts/Battle/BattlePlayer.cs
 res://Scripts/ResourceGathering/Resources/BaseResource.cs
 res://Scripts/ResourceGathering/Resources/WoodResource.cs
 res://Scripts/ResourceGathering/ResourceSpawner.cs
@@ -9,5 +9,7 @@ res://Scripts/ResourceGathering/LaunchDirectionVisual.cs
 res://Scripts/ResourceGathering/LaunchDirection.cs
 res://Scripts/ResourceGathering/Resources/IronResource.cs
 res://Scripts/ResourceGathering/Resources/FoodResource.cs
-res://Scripts/Battle/BattlePlayer.cs
 res://Scripts/ResourceGathering/FinishedLabel.cs
+res://Scenes/Battle/BattlePlayer.tscn
+res://Scenes/Battle/Weapon.tscn
+res://Scripts/Battle/Weapon.cs
