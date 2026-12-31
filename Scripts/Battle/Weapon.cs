@@ -6,7 +6,7 @@ public partial class Weapon : Area2D
 {
 	[Export] public AnimationPlayer AnimationPlayer;
 	[Export] public CollisionPolygon2D AttackCollision;
-	public bool Attacking = false;
+	public bool Attacking;
 
 	public override void _Ready()
 	{

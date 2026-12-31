@@ -13,3 +13,7 @@ res://Scripts/ResourceGathering/FinishedLabel.cs
 res://Scenes/Battle/BattlePlayer.tscn
 res://Scenes/Battle/Weapon.tscn
 res://Scripts/Battle/Weapon.cs
+res://Scripts/Battle/WeaponHandler.cs
+res://Scripts/Battle/PlayerMovment.cs
+res://Scripts/Battle/PlayerMovement.cs
+res://Scripts/Battle/PlayerWeaponHandler.cs
