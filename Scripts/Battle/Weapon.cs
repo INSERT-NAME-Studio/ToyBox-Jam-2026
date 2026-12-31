@@ -4,8 +4,9 @@ namespace ToyBoxJam2026.Scripts.Battle;
 
 public partial class Weapon : Area2D
 {
-	[Export] public AnimationPlayer AnimationPlayer;
+	[Export] public Sprite2D Sprite;
 	[Export] public CollisionPolygon2D AttackCollision;
+	[Export] public AnimationPlayer AnimationPlayer;
 	public bool Attacking;
 
 	public override void _Ready()

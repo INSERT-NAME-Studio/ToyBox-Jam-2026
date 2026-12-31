@@ -15,7 +15,15 @@ public partial class PlayerMovement : CharacterBody2D
 	{
 		Vector2 velocity = Velocity;
 
-		//Jump handling
+		velocity = HandleJumping(velocity, delta);
+		velocity = HandleMovement(velocity, delta);
+
+		Velocity = velocity;
+		MoveAndSlide();
+	}
+
+	private Vector2 HandleJumping(Vector2 velocity, double delta)
+	{
 		if (!IsOnFloor() && velocity.Y < 0)
 		{
 			if (Input.IsActionJustReleased("ui_accept"))
@@ -34,8 +42,12 @@ public partial class PlayerMovement : CharacterBody2D
 		{
 			velocity.Y = JumpVelocity;
 		}
+		
+		return velocity;
+	}
 
-		//Movement handling
+	private Vector2 HandleMovement(Vector2 velocity, double delta)
+	{
 		Vector2 direction = Input.GetVector("MoveLeft", "MoveRight", "ui_up", "ui_down");
 		if (direction != Vector2.Zero)
 		{
@@ -45,8 +57,7 @@ public partial class PlayerMovement : CharacterBody2D
 		{
 			velocity.X = Mathf.MoveToward(Velocity.X, 0, StopingSpeed);
 		}
-
-		Velocity = velocity;
-		MoveAndSlide();
+		
+		return velocity;
 	}
 }
