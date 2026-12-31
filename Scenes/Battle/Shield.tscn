@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://doaf5w0i1ua0w"]
+
+[ext_resource type="Script" uid="uid://t2a5preaprfx" path="res://Scripts/Battle/Shield.cs" id="1_rb0cu"]
+[ext_resource type="Texture2D" uid="uid://dccfku3gqkifp" path="res://Assets/2026_sprites_16x16_scale_1.png" id="2_l2d1q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqe7x"]
+size = Vector2(62, 70)
+
+[node name="Shield" type="Area2D" unique_id=544806371]
+script = ExtResource("1_rb0cu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1833165403]
+scale = Vector2(4, 4)
+texture = ExtResource("2_l2d1q")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(208, 16, 14, 16)
+
+[node name="DefendCollision" type="CollisionShape2D" parent="." unique_id=927176344]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_yqe7x")

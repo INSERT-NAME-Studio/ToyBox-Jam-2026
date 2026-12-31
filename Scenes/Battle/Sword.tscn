@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dc1qvyb28nxqo"]
 
-[ext_resource type="Script" uid="uid://ce048cck457rk" path="res://Scripts/Battle/Weapon.cs" id="1_ms5jd"]
-[ext_resource type="Texture2D" uid="uid://dccfku3gqkifp" path="res://Assets/2026_sprites_16x16_scale_1.png" id="1_v7qcq"]
+[ext_resource type="Script" uid="uid://ce048cck457rk" path="res://Scripts/Battle/Sword.cs" id="1_nggdd"]
+[ext_resource type="Texture2D" uid="uid://dccfku3gqkifp" path="res://Assets/2026_sprites_16x16_scale_1.png" id="2_38plr"]
 
 [sub_resource type="Animation" id="Animation_ms5jd"]
 resource_name = "Attack"
@@ -9,7 +9,7 @@ length = 0.25
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Weapon:rotation")
+tracks/0/path = NodePath("Sprite2D:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -21,7 +21,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Weapon:position")
+tracks/1/path = NodePath("Sprite2D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -36,7 +36,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Weapon:rotation")
+tracks/0/path = NodePath("Sprite2D:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -48,7 +48,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Weapon:position")
+tracks/1/path = NodePath("Sprite2D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -64,20 +64,21 @@ _data = {
 &"RESET": SubResource("Animation_ksr4r")
 }
 
-[node name="Weapon" type="Area2D" unique_id=1146887314 node_paths=PackedStringArray("AnimationPlayer", "AttackCollision")]
-script = ExtResource("1_ms5jd")
+[node name="Sword" type="Area2D" unique_id=1146887314 node_paths=PackedStringArray("Sprite", "AttackCollision", "AnimationPlayer")]
+script = ExtResource("1_nggdd")
+Sprite = NodePath("Sprite2D")
+AttackCollision = NodePath("AttackCollision")
 AnimationPlayer = NodePath("AnimationPlayer")
-AttackCollision = NodePath("CollisionPolygon2D")
 
-[node name="Weapon" type="Sprite2D" parent="." unique_id=470852166]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=470852166]
 rotation = 0.7853982
 scale = Vector2(2.9999998, 2.9999998)
-texture = ExtResource("1_v7qcq")
+texture = ExtResource("2_38plr")
 flip_h = true
 region_enabled = true
 region_rect = Rect2(160, 16, 16, 16)
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=891808738]
+[node name="AttackCollision" type="CollisionPolygon2D" parent="." unique_id=891808738]
 visible = false
 polygon = PackedVector2Array(-30, 20, -30, -20, 35, -50, 35, 50)
 

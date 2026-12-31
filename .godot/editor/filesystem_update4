@@ -12,3 +12,9 @@ res://Scripts/Battle/Weapon.cs
 res://Scripts/Battle/PlayerWeaponHandler.cs
 res://Scripts/Battle/PlayerMovement.cs
 res://Scripts/ResourceGathering/FinishedLabel.cs
+res://Scenes/Battle/Weapon.tscn
+res://Scripts/Battle/Shield.cs
+res://Scripts/Battle/Sword.cs
+res://Scenes/Battle/BattlePlayer.tscn
+res://Scenes/Battle/Sword.tscn
+res://Scenes/Battle/Shield.tscn

@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://yvihrticotbe" path="res://Scripts/Battle/PlayerMovement.cs" id="1_wnxh1"]
 [ext_resource type="Texture2D" uid="uid://ty8i6vkt1t7j" path="res://Assets/tbj2_startcart2spr.png" id="2_tjids"]
 [ext_resource type="Script" uid="uid://cdmjg26g7rex6" path="res://Scripts/Battle/PlayerWeaponHandler.cs" id="2_wnxh1"]
-[ext_resource type="PackedScene" uid="uid://dc1qvyb28nxqo" path="res://Scenes/Battle/Weapon.tscn" id="3_nxvfw"]
+[ext_resource type="PackedScene" uid="uid://dc1qvyb28nxqo" path="res://Scenes/Battle/Sword.tscn" id="3_nxvfw"]
+[ext_resource type="PackedScene" uid="uid://doaf5w0i1ua0w" path="res://Scenes/Battle/Shield.tscn" id="3_qs5h6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nxvfw"]
 radius = 40.0
@@ -26,12 +27,15 @@ animations = [{
 [node name="BattlePlayer" type="CharacterBody2D" unique_id=1524430070]
 script = ExtResource("1_wnxh1")
 
-[node name="WeaponHandler" type="Marker2D" parent="." unique_id=2021128286 node_paths=PackedStringArray("Weapon")]
+[node name="WeaponHandler" type="Marker2D" parent="." unique_id=2021128286 node_paths=PackedStringArray("Sword", "Shield")]
 script = ExtResource("2_wnxh1")
-Weapon = NodePath("Weapon")
+Sword = NodePath("Sword")
+Shield = NodePath("Shield")
 
-[node name="Weapon" parent="WeaponHandler" unique_id=1432041290 instance=ExtResource("3_nxvfw")]
-position = Vector2(75, 0)
+[node name="Sword" parent="WeaponHandler" unique_id=1146887314 instance=ExtResource("3_nxvfw")]
+
+[node name="Shield" parent="WeaponHandler" unique_id=544806371 instance=ExtResource("3_qs5h6")]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1725585295]
 shape = SubResource("CircleShape2D_nxvfw")
