@@ -4,12 +4,17 @@ namespace ToyBoxJam2026.Scripts.Battle;
 
 public partial class BattlePlayer : CharacterBody2D
 {
+	//Movement constants
 	public const float Speed = 300.0f;
 	public const float JumpVelocity = -1000.0f;
 	public const int AscendingGravityMultiplayer = 2;
 	public const int DescendingGravityMultiplayer = 4;
 	public const int EarlyFallVelocityDivider = 8;
 	public const float StopingSpeed = Speed / 7f;
+	
+	//Weapon stuff
+	[Export] public Sprite2D Weapon;
+	public const float WeaponCenterOffset = 100f;
 	
 	public override void _PhysicsProcess(double delta)
 	{
@@ -50,5 +55,16 @@ public partial class BattlePlayer : CharacterBody2D
 
 		Velocity = velocity;
 		MoveAndSlide();
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (@event is not InputEventMouseMotion mouseMotionEvent)
+		{
+			return;
+		}
+
+		Vector2 localMouseNormal = ToLocal(mouseMotionEvent.GlobalPosition).Normalized();
+		Weapon.Position = localMouseNormal * WeaponCenterOffset;
 	}
 }

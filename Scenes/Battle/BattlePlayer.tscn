@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://yvihrticotbe" path="res://Scripts/Battle/BattlePlayer.cs" id="1_qh525"]
 [ext_resource type="Texture2D" uid="uid://ty8i6vkt1t7j" path="res://Assets/tbj2_startcart2spr.png" id="2_tjids"]
+[ext_resource type="Texture2D" uid="uid://dccfku3gqkifp" path="res://Assets/2026_sprites_16x16_scale_1.png" id="3_nxvfw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_io2q0"]
-size = Vector2(78, 78)
+size = Vector2(75, 77)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nxvfw"]
 atlas = ExtResource("2_tjids")
@@ -21,8 +22,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="BattlePlayer" type="CharacterBody2D" unique_id=1524430070]
+[node name="BattlePlayer" type="CharacterBody2D" unique_id=1524430070 node_paths=PackedStringArray("Weapon")]
 script = ExtResource("1_qh525")
+Weapon = NodePath("Weapon")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1725585295]
 shape = SubResource("RectangleShape2D_io2q0")
@@ -30,3 +32,12 @@ shape = SubResource("RectangleShape2D_io2q0")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=935323668]
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_lu41q")
+
+[node name="Weapon" type="Sprite2D" parent="." unique_id=2089154878]
+position = Vector2(100, 0)
+rotation = 0.7853982
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_nxvfw")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(160, 16, 16, 16)

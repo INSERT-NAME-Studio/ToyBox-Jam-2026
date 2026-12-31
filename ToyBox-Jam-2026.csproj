@@ -7,11 +7,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Scripts\ResourceGatheringMinigame\**" />
+    <Compile Remove="Scenes\**" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Remove="Scripts\ResourceGatheringMinigame\**" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Scenes\ResourceGathering\" />
+    <EmbeddedResource Remove="Scenes\**" />
   </ItemGroup>
 </Project>

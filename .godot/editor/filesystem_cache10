@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1798709192
+::res://::1798721149
 icon.svg::CompressedTexture2D::2224777709250935420::1798286772::1798286785::1::::<><><>0<>0<>fbc44a7c94714cc1017a87012081a222<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://Assets/::1798629064
 2026_sprites_16x16_scale_1.png::CompressedTexture2D::7304091030782291689::1798629064::1798629064::1::::<><><>0<>0<>0547079bebb7c523e400fd5d94336d50<>res://.godot/imported/2026_sprites_16x16_scale_1.png-b6595fe80f2b05cf22d17e198c43f5b1.ctex::
@@ -18,8 +18,9 @@ dc_sfx_9.wav::AudioStreamWAV::2076961203540802002::1798629064::1798629064::1::::
 dc_sfx_11.wav::AudioStreamWAV::2124237008874640690::1798629064::1798629064::1::::<><><>0<>0<>022aaf4bd25066525d4daac3d8beb4e4<>res://.godot/imported/dc_sfx_11.wav-6457204335d91496c0dfaa85d8ec8cd8.sample::
 dc_sfx_19.wav::AudioStreamWAV::6611542837410188942::1798629064::1798629064::1::::<><><>0<>0<>19c0f48b7dc9e60e6df49d8ed7e42e1c<>res://.godot/imported/dc_sfx_19.wav-ea231af394374b893a3bb17af40eee17.sample::
 ::res://Scenes/::1798629979
-::res://Scenes/Battle/::1798631752
-Battle.tscn::PackedScene::2030938442910227357::1798631752::0::1::::<><><>0<>0<><>::uid://dccfku3gqkifp::::res://Assets/2026_sprites_16x16_scale_1.png<>uid://ty8i6vkt1t7j::::res://Assets/tbj2_startcart2spr.png
+::res://Scenes/Battle/::1798712965
+Battle.tscn::PackedScene::2030938442910227357::1798712965::0::1::::<><><>0<>0<><>::uid://dccfku3gqkifp::::res://Assets/2026_sprites_16x16_scale_1.png<>uid://ty8i6vkt1t7j::::res://Assets/tbj2_startcart2spr.png<>uid://c3klig840j46f::::res://Scenes/Battle/BattlePlayer.tscn
+BattlePlayer.tscn::PackedScene::6759455307533447503::1798710681::0::1::::<><><>0<>0<><>::uid://yvihrticotbe::::res://Scripts/Battle/BattlePlayer.cs<>uid://ty8i6vkt1t7j::::res://Assets/tbj2_startcart2spr.png
 ::res://Scenes/ResourceGathering/::1798629064
 Player.tscn::PackedScene::1697534177476981576::1798629064::0::1::::<><><>0<>0<><>::uid://bfhyjcjrcrwu8::::res://Scripts/ResourceGathering/Player.cs<>uid://bdi4kcu287hht::::res://Assets/spaceman_dor_16.png<>uid://kpkmsosqyfpp::::res://Scripts/ResourceGathering/LaunchDirection.cs<>uid://cdct6cmb7mo5f::::res://Scripts/ResourceGathering/LaunchDirectionVisual.cs<>uid://c1gxe6ek8ak2a::::res://Assets/Sounds/dc_sfx_19.wav
 ResourceCollect.tscn::PackedScene::6275702777382458925::1798629064::0::1::::<><><>0<>0<><>::uid://pai6cpw0604e::::res://Scripts/ResourceGathering/ResourceCollectManager.cs<>uid://dccfku3gqkifp::::res://Assets/2026_sprites_16x16_scale_1.png<>uid://ygke0yikqwy7::::res://Scenes/ResourceGathering/Player.tscn<>uid://bir5a2b8g0da6::::res://Scripts/ResourceGathering/ResourceSpawner.cs<>uid://420gxxydnmem::::res://Scenes/ResourceGathering/Resources/WoodResource.tscn<>uid://d3s0lkfu3rwjb::::res://Scenes/ResourceGathering/Resources/FoodResource.tscn<>uid://oouwyifldjiq::::res://Scenes/ResourceGathering/Resources/IronResource.tscn<>uid://b3n40o1ydd3mi::::res://Assets/Fonts/upheaval/upheavtt.ttf<>uid://bsy5drxh8qhun::::res://Scripts/ResourceGathering/FinishedLabel.cs<>uid://dmcc5j7j5ncrx::::res://Assets/Sounds/chilltown.wav<>uid://fj1y3qxpjy7x::::res://Scripts/ResourceGathering/MusicPlayer.cs
@@ -29,7 +30,8 @@ FoodResource.tscn::PackedScene::9163246574973744659::1798629064::0::1::::<><><>0
 IronResource.tscn::PackedScene::1012799999971371436::1798629064::0::1::::<><><>0<>0<><>::uid://68jc1ptwuvfu::::res://Scenes/ResourceGathering/Resources/BaseResource.tscn<>uid://bdyf4g65l5il3::::res://Scripts/ResourceGathering/Resources/IronResource.cs<>uid://dccfku3gqkifp::::res://Assets/2026_sprites_16x16_scale_1.png
 WoodResource.tscn::PackedScene::2092744549107683100::1798629064::0::1::::<><><>0<>0<><>::uid://68jc1ptwuvfu::::res://Scenes/ResourceGathering/Resources/BaseResource.tscn<>uid://c4wva03nam1y0::::res://Scripts/ResourceGathering/Resources/WoodResource.cs
 ::res://Scripts/::1798629986
-::res://Scripts/Battle/::1798629986
+::res://Scripts/Battle/::1798712965
+BattlePlayer.cs::CSharpScript::1728383339262463170::1798712965::0::1::::<>CharacterBody2D<><>0<>0<><>::
 ::res://Scripts/ResourceGathering/::1798629064
 FinishedLabel.cs::CSharpScript::3701192731230065921::1798629064::0::1::::<>Label<><>0<>0<><>::
 LaunchDirection.cs::CSharpScript::733483670033476897::1798629064::0::1::::<>RayCast2D<><>0<>0<><>::
