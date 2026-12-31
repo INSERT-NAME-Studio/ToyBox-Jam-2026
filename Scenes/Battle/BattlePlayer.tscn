@@ -1,31 +1,77 @@
 [gd_scene format=3 uid="uid://c3klig840j46f"]
 
 [ext_resource type="Script" uid="uid://yvihrticotbe" path="res://Scripts/Battle/PlayerMovement.cs" id="1_wnxh1"]
-[ext_resource type="Texture2D" uid="uid://ty8i6vkt1t7j" path="res://Assets/tbj2_startcart2spr.png" id="2_tjids"]
+[ext_resource type="Texture2D" uid="uid://bdi4kcu287hht" path="res://Assets/spaceman_dor_16.png" id="2_qs5h6"]
 [ext_resource type="Script" uid="uid://cdmjg26g7rex6" path="res://Scripts/Battle/PlayerWeaponHandler.cs" id="2_wnxh1"]
 [ext_resource type="PackedScene" uid="uid://dc1qvyb28nxqo" path="res://Scenes/Battle/Sword.tscn" id="3_nxvfw"]
 [ext_resource type="PackedScene" uid="uid://doaf5w0i1ua0w" path="res://Scenes/Battle/Shield.tscn" id="3_qs5h6"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_nxvfw"]
-radius = 40.0
+[sub_resource type="AtlasTexture" id="AtlasTexture_qs5h6"]
+atlas = ExtResource("2_qs5h6")
+region = Rect2(0, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nxvfw"]
-atlas = ExtResource("2_tjids")
-region = Rect2(0, 56, 16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbxdd"]
+atlas = ExtResource("2_qs5h6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bgig"]
+atlas = ExtResource("2_qs5h6")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldces"]
+atlas = ExtResource("2_qs5h6")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4eyrf"]
+atlas = ExtResource("2_qs5h6")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ek0qn"]
+atlas = ExtResource("2_qs5h6")
+region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lu41q"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nxvfw")
+"texture": SubResource("AtlasTexture_qs5h6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbxdd")
 }],
 "loop": 1,
-"name": &"default",
-"speed": 5.0
+"name": &"Idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4bgig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldces")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4eyrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ek0qn")
+}],
+"loop": 1,
+"name": &"Running",
+"speed": 10.0
 }]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nxvfw"]
+radius = 40.0
 
 [node name="BattlePlayer" type="CharacterBody2D" unique_id=1524430070]
 script = ExtResource("1_wnxh1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=935323668]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_lu41q")
+animation = &"Idle"
+autoplay = "Idle"
 
 [node name="WeaponHandler" type="Marker2D" parent="." unique_id=2021128286 node_paths=PackedStringArray("Sword", "Shield")]
 script = ExtResource("2_wnxh1")
@@ -33,13 +79,11 @@ Sword = NodePath("Sword")
 Shield = NodePath("Shield")
 
 [node name="Sword" parent="WeaponHandler" unique_id=1146887314 instance=ExtResource("3_nxvfw")]
+position = Vector2(75, 0)
 
 [node name="Shield" parent="WeaponHandler" unique_id=544806371 instance=ExtResource("3_qs5h6")]
 visible = false
+position = Vector2(75, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1725585295]
 shape = SubResource("CircleShape2D_nxvfw")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=935323668]
-scale = Vector2(5, 5)
-sprite_frames = SubResource("SpriteFrames_lu41q")

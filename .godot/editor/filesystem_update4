@@ -18,3 +18,4 @@ res://Scripts/Battle/Sword.cs
 res://Scenes/Battle/BattlePlayer.tscn
 res://Scenes/Battle/Sword.tscn
 res://Scenes/Battle/Shield.tscn
+res://Scripts/Battle/PlayerAnimationHandler.cs

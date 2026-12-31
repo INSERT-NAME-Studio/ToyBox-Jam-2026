@@ -1,6 +1,6 @@
-res://Scenes/Battle/
-res://Scripts/Battle/
 res://Assets/
+res://Scripts/Battle/
+res://Scenes/Battle/
 res://Scripts/ResourceGathering/
 res://Scripts/ResourceGathering/Resources/
 res://Scenes/ResourceGathering/Resources/
